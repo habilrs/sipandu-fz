@@ -1,0 +1,239 @@
+.template-editor-shell {
+    border: 1px solid #cfd8d3;
+    border-top: 0;
+    border-radius: 0 0 0.75rem 0.75rem;
+    overflow: hidden;
+}
+
+.template-editor-workspace {
+    overflow: hidden;
+    border: 1px solid #cfd8d3;
+    border-radius: 0.75rem;
+    background: #f5f7f6;
+    box-shadow: 0 8px 24px rgba(7, 47, 31, 0.07);
+}
+
+.template-editor-windowbar {
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid #dce3df;
+    background: #fff;
+}
+
+.template-editor-mark {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 0.5rem;
+    background: #e8f2ed;
+    color: #087044;
+    font-size: 1.1rem;
+}
+
+.template-editor-windowbar strong {
+    display: block;
+    color: #17231d;
+    font-size: 0.9rem;
+}
+
+.template-editor-window-subtitle {
+    display: block;
+    color: #728078;
+    font-size: 0.72rem;
+}
+
+.template-editor-document-state {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #68766e;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.template-editor-state-divider {
+    width: 1px;
+    height: 18px;
+    background: #d7dfda;
+}
+
+.template-editor-shell .ck-editor {
+    border: 0;
+}
+
+.template-editor-shell .ck-editor__top .ck-toolbar {
+    gap: 0.15rem;
+    padding: 0.55rem 0.7rem;
+    border: 0;
+    border-bottom: 1px solid #dce3df;
+    border-radius: 0;
+    background: #fff;
+}
+
+.template-editor-shell .ck-toolbar__separator {
+    margin-inline: 0.35rem;
+}
+
+.template-editor-shell .ck-editor__main {
+    max-height: 74vh;
+    overflow: auto;
+    padding: 0;
+    background: #fff;
+}
+
+.template-editor-shell .ck-editor__editable_inline {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 1123px;
+    margin: 0;
+    padding: 2.5cm clamp(1.25rem, 7vw, 2.5cm);
+    border: 0;
+    background: #fff;
+    box-shadow: none;
+    font-family: "Times New Roman", serif;
+    font-size: 12pt;
+    line-height: 1.5;
+}
+
+.template-editor-shell .ck-editor__editable_inline.ck-focused {
+    box-shadow: none;
+}
+
+.template-editor-shell .ck-content .ck-horizontal-line {
+    margin: 0;
+    outline: 0 !important;
+}
+
+.template-editor-shell .ck-content .ck-horizontal-line:hover,
+.template-editor-shell .ck-content .ck-horizontal-line.ck-widget_selected,
+.template-editor-shell .ck-content .ck-horizontal-line.ck-widget_selected:hover {
+    outline: 0 !important;
+}
+
+.template-editor-shell .ck-content .ck-horizontal-line hr,
+.template-editor-shell .ck-content > hr {
+    height: 0;
+    margin: 0.8rem 0;
+    border: 0;
+    border-top: 3px double #000;
+    background: transparent;
+}
+
+.surat-template-content hr {
+    height: 0;
+    margin: 0.8rem 0;
+    border: 0;
+    border-top: 3px double #000;
+    background: transparent;
+}
+
+.template-query-panel {
+    position: sticky;
+    top: 1rem;
+    padding: 1rem;
+    border: 1px solid #dce5e0;
+    border-radius: 0.75rem;
+    background: #fff;
+}
+
+.template-query-list {
+    display: grid;
+    gap: 0.55rem;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.template-query-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem;
+    border: 1px solid #e3e9e6;
+    border-radius: 0.5rem;
+}
+
+.template-query-item code {
+    font-size: 0.78rem;
+    color: #075b3d;
+    overflow-wrap: anywhere;
+}
+
+.template-query-used {
+    display: inline-flex;
+    margin-top: 0.25rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    background: #e7f4ec;
+    color: #176b42;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.template-query-used[hidden] {
+    display: none;
+}
+
+.surat-template-content {
+    color: #000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    line-height: 1.5;
+}
+
+.surat-template-content table {
+    width: 100%;
+    margin: 1rem 0;
+    border-collapse: collapse;
+}
+
+.surat-template-content td,
+.surat-template-content th {
+    padding: 0.25rem 0.4rem;
+    border: 1px solid #b9b9b9;
+    vertical-align: top;
+}
+
+.surat-template-content .marker-yellow { background-color: #ffff00; }
+.surat-template-content .marker-green { background-color: #00ff00; }
+.surat-template-content .marker-pink { background-color: #ff00ff; }
+.surat-template-content .marker-blue { background-color: #00ffff; }
+.surat-template-content .pen-red { color: #ff0000; }
+.surat-template-content .pen-green { color: #00ff00; }
+
+@media (max-width: 991.98px) {
+    .template-query-panel {
+        position: static;
+    }
+
+    .template-query-list {
+        max-height: 360px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .template-editor-windowbar {
+        align-items: flex-start;
+    }
+
+    .template-editor-document-state {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.1rem;
+        font-size: 0.68rem;
+    }
+
+    .template-editor-state-divider {
+        display: none;
+    }
+
+    .template-editor-shell .ck-editor__editable_inline {
+        min-height: 850px;
+        padding: 1.5rem 1rem;
+    }
+}

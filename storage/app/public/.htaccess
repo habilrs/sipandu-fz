@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(dokumen_permohonan|foto-user|signatures)/ - [F,NC,L]
+    RewriteRule \.(php[0-9]*|phtml|phar|cgi|pl|py|sh|asp|aspx|jsp)$ - [F,NC,L]
+</IfModule>
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "(?i)\.(php[0-9]*|phtml|phar|cgi|pl|py|sh|asp|aspx|jsp)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>

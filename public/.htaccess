@@ -1,0 +1,34 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Private personal uploads must only be served through authorized app routes.
+    RewriteRule ^storage/(dokumen_permohonan|foto-user|signatures)/ - [F,NC,L]
+
+    # Block active script types from the public upload symlink.
+    RewriteRule ^storage/.*\.(php[0-9]*|phtml|phar|cgi|pl|py|sh|asp|aspx|jsp)$ - [F,NC,L]
+
+    # Block database files, environment configs, and logs
+    RewriteRule \.(sqlite|sqlite3|db|sql|env|log)$ - [F,NC,L]
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
