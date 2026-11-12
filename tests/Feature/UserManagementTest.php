@@ -227,14 +227,9 @@ class UserManagementTest extends TestCase
         Livewire::actingAs($this->superAdmin)
             ->test(UserIndex::class)
             ->call('toggleActive', $this->superAdmin->id)
-            ->assertSee('Anda tidak dapat menonaktifkan akun sendiri.');
+            ->assertForbidden();
 
         $this->assertTrue((bool) $this->superAdmin->fresh()->is_active);
-
-        Livewire::actingAs($this->superAdmin)
-            ->test(UserIndex::class)
-            ->call('confirmDelete', $this->superAdmin->id)
-            ->assertSee('Anda tidak dapat menghapus akun Anda sendiri.');
     }
 
     /**

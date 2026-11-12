@@ -28,6 +28,12 @@ class JenisIzinIndex extends Component
 
     public bool $isFormPage = false;
 
+    public bool $isModalOpen = false;
+
+    public ?string $masa_berlaku = null;
+
+    public ?string $estimasi_waktu = null;
+
     /**
      * Authorize component access.
      */
@@ -146,7 +152,7 @@ class JenisIzinIndex extends Component
     {
         return [
             'nama' => ['required', 'string', 'max:255'],
-            'sektor_id' => ['nullable', 'exists:sektor,id'],
+            'sektor_id' => ['required', 'exists:sektor,id'],
             'opd_id' => [
                 Rule::requiredIf((bool) $this->butuh_rekomendasi || (bool) $this->butuh_survey),
                 'nullable',
@@ -180,6 +186,7 @@ class JenisIzinIndex extends Component
         return [
             'nama.required' => 'Nama jenis izin wajib diisi.',
             'nama.max' => 'Nama jenis izin maksimal 255 karakter.',
+            'sektor_id.required' => 'Sektor wajib dipilih.',
             'sektor_id.exists' => 'Sektor yang dipilih tidak valid.',
             'opd_id.required' => 'Instansi OPD teknis wajib dipilih jika layanan izin membutuhkan survei lapangan atau rekomendasi.',
             'opd_id.exists' => 'OPD teknis yang dipilih tidak valid.',
@@ -199,6 +206,24 @@ class JenisIzinIndex extends Component
         ];
     }
 
+    public function create(): void
+    {
+        $this->resetForm();
+        $this->syaratList = [[
+            'id' => null,
+            'nama' => '',
+            'keterangan' => '',
+            'is_required' => true,
+        ]];
+        $this->isModalOpen = true;
+    }
+
+    public function edit(int $id): void
+    {
+        $this->loadJenisIzinForEditing($id);
+        $this->isModalOpen = true;
+    }
+
     private function loadJenisIzinForEditing(int $id): void
     {
         $this->resetValidation();
@@ -209,9 +234,11 @@ class JenisIzinIndex extends Component
         $this->sektor_id = $izin->sektor_id;
         $this->opd_id = $izin->opd_id ?? '';
         $this->keterangan = $izin->keterangan ?? '';
+        $this->masa_berlaku = $izin->masa_berlaku ?? '';
         $this->masa_berlaku_jumlah = $izin->masa_berlaku_jumlah ?? '';
         $this->masa_berlaku_satuan = $izin->masa_berlaku_satuan ?? 'hari';
         $this->masaBerlakuTanpaBatas = str_contains(mb_strtolower($izin->masa_berlaku ?? ''), 'selamanya');
+        $this->estimasi_waktu = $izin->estimasi_waktu ?? '';
         $this->estimasi_waktu_jumlah = $izin->estimasi_waktu_jumlah ?? '';
         $this->estimasi_waktu_satuan = $izin->estimasi_waktu_satuan ?? 'hari';
         $this->biaya = (float) $izin->biaya;
@@ -407,13 +434,13 @@ class JenisIzinIndex extends Component
             'keterangan' => $this->keterangan ?: null,
             'masa_berlaku_jumlah' => $this->masaBerlakuTanpaBatas ? null : ($this->masa_berlaku_jumlah ?: null),
             'masa_berlaku_satuan' => $this->masaBerlakuTanpaBatas || ! $this->masa_berlaku_jumlah ? null : $this->masa_berlaku_satuan,
-            'masa_berlaku' => $this->masaBerlakuTanpaBatas
+            'masa_berlaku' => $this->masa_berlaku ?: ($this->masaBerlakuTanpaBatas
                 ? 'Berlaku Selamanya'
-                : ($this->masa_berlaku_jumlah ? $this->masa_berlaku_jumlah.' '.ucfirst($this->masa_berlaku_satuan) : null),
+                : ($this->masa_berlaku_jumlah ? $this->masa_berlaku_jumlah.' '.ucfirst($this->masa_berlaku_satuan) : null)),
             'estimasi_waktu_jumlah' => $this->estimasi_waktu_jumlah ?: null,
             'estimasi_waktu_satuan' => $this->estimasi_waktu_jumlah ? $this->estimasi_waktu_satuan : null,
-            'estimasi_waktu' => $this->estimasi_waktu_jumlah ? $this->estimasi_waktu_jumlah.' '.ucfirst($this->estimasi_waktu_satuan) : null,
-            'biaya' => 0,
+            'estimasi_waktu' => $this->estimasi_waktu ?: ($this->estimasi_waktu_jumlah ? $this->estimasi_waktu_jumlah.' '.ucfirst($this->estimasi_waktu_satuan) : null),
+            'biaya' => (float) $this->biaya,
             'butuh_rekomendasi' => (bool) $this->butuh_rekomendasi,
             'butuh_survey' => (bool) $this->butuh_survey,
             'is_active' => (bool) $this->is_active,
@@ -463,6 +490,7 @@ class JenisIzinIndex extends Component
             session()->flash('success', $msg);
         });
 
+        $this->isModalOpen = false;
         $this->redirectRoute('jenis-izin.index');
     }
 
@@ -547,6 +575,7 @@ class JenisIzinIndex extends Component
      */
     public function closeModal(): void
     {
+        $this->isModalOpen = false;
         $this->isDeleteModalOpen = false;
         $this->isDetailModalOpen = false;
         $this->jenisIzinIdBeingEdited = null;
@@ -566,9 +595,11 @@ class JenisIzinIndex extends Component
         $this->sektor_id = '';
         $this->opd_id = '';
         $this->keterangan = '';
+        $this->masa_berlaku = null;
         $this->masa_berlaku_jumlah = '';
         $this->masa_berlaku_satuan = 'hari';
         $this->masaBerlakuTanpaBatas = false;
+        $this->estimasi_waktu = null;
         $this->estimasi_waktu_jumlah = '';
         $this->estimasi_waktu_satuan = 'hari';
         $this->biaya = 0;

@@ -20,6 +20,8 @@ class OpdIndex extends Component
 
     public bool $isFormPage = false;
 
+    public bool $isModalOpen = false;
+
     // Search filter
     public string $search = '';
 
@@ -99,6 +101,18 @@ class OpdIndex extends Component
         ];
     }
 
+    public function create(): void
+    {
+        $this->resetForm();
+        $this->isModalOpen = true;
+    }
+
+    public function edit(int $id): void
+    {
+        $this->loadOpdForEditing($id);
+        $this->isModalOpen = true;
+    }
+
     private function loadOpdForEditing(int $id): void
     {
         $this->resetValidation();
@@ -139,6 +153,7 @@ class OpdIndex extends Component
         }
 
         session()->flash('success', $msg);
+        $this->isModalOpen = false;
         $this->redirectRoute('opd.index');
     }
 
@@ -204,6 +219,7 @@ class OpdIndex extends Component
      */
     public function closeModal(): void
     {
+        $this->isModalOpen = false;
         $this->isDeleteModalOpen = false;
         $this->resetForm();
     }

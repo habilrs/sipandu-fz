@@ -337,7 +337,6 @@ class PermohonanWorkflowTest extends TestCase
             'nomor_izin' => '503/DPMPTSP/SK/202610/0006',
             'tanggal_terbit' => now(),
             'tanggal_expired' => now()->addYears(5),
-            'qr_code' => 'DRAFT-TEMP',
         ]);
 
         Livewire::actingAs($this->kadis)
@@ -379,7 +378,6 @@ class PermohonanWorkflowTest extends TestCase
             'nomor_izin' => '503/DPMPTSP/SK/202610/0006B',
             'tanggal_terbit' => now(),
             'tanggal_expired' => now()->addYears(5),
-            'qr_code' => 'DRAFT-TEMP',
         ]);
 
         // Admin cannot sign TTE
@@ -443,7 +441,8 @@ class PermohonanWorkflowTest extends TestCase
             'nomor_izin' => '446/0584/DPMPTSP/DPMPTSP-SIPATLM/IX/2026',
             'tanggal_terbit' => now(),
             'tanggal_expired' => now()->addYears(5),
-            'qr_code' => 'TTE-BSRE-TESTOK',
+            'isi_surat_terbit' => 'DRAFT',
+            'ditandatangani_pada' => now(),
         ]);
 
         Livewire::actingAs($this->pemohon)
@@ -666,7 +665,7 @@ class PermohonanWorkflowTest extends TestCase
             'nomor_izin' => '503/DPMPTSP/SK/202610/0013',
             'tanggal_terbit' => now(),
             'tanggal_expired' => now()->addYears(5),
-            'qr_code' => 'TTE-VALID-12345',
+            'ditandatangani_pada' => now(),
         ]);
 
         Livewire::actingAs($this->admin)

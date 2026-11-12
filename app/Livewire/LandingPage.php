@@ -26,6 +26,13 @@ class LandingPage extends Component
 
     public ?string $trackingError = null;
 
+    public function mount(): void
+    {
+        if (Auth::user()?->isPemohon()) {
+            $this->redirectRoute('permohonan.index');
+        }
+    }
+
     /**
      * Track a permit by exact registration number.
      */

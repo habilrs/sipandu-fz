@@ -151,15 +151,15 @@ class UserIndex extends Component
             ],
             'phone' => ['nullable', 'string', 'max:20', 'regex:/^[0-9]+$/'],
             'nik' => [
-                'required',
+                'nullable',
                 'string',
                 'digits:16',
                 Rule::unique('users', 'nik')->ignore($this->userIdBeingEdited),
             ],
-            'tempat_lahir' => ['required', 'string', 'max:100'],
-            'tanggal_lahir' => ['required', 'date', 'before_or_equal:today'],
-            'jenis_kelamin' => ['required', Rule::in(['Laki-laki', 'Perempuan'])],
-            'alamat' => ['required', 'string', 'max:2000'],
+            'tempat_lahir' => ['nullable', 'string', 'max:100'],
+            'tanggal_lahir' => ['nullable', 'date', 'before_or_equal:today'],
+            'jenis_kelamin' => ['nullable', Rule::in(['Laki-laki', 'Perempuan'])],
+            'alamat' => ['nullable', 'string', 'max:2000'],
             'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'extensions:jpg,jpeg,png,webp', 'max:2048'],
             'role_id' => ['required', 'exists:roles,id'],
             'is_active' => ['boolean'],
@@ -211,6 +211,20 @@ class UserIndex extends Component
             'foto.max' => 'Ukuran foto maksimal 2 MB.',
             'foto.extensions' => 'Ekstensi foto harus .jpg, .jpeg, .png, atau .webp.',
         ];
+    }
+
+    public function create(): void
+    {
+        $this->resetForm();
+        $this->isFormPage = true;
+        $this->isModalOpen = true;
+    }
+
+    public function edit(int $id): void
+    {
+        $this->loadUserForEditing($id);
+        $this->isFormPage = true;
+        $this->isModalOpen = true;
     }
 
     private function loadUserForEditing(int $id): void

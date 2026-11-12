@@ -112,6 +112,11 @@ class Permohonan extends Model
         return 'umum';
     }
 
+    public function getKategoriTemplateAttribute(): string
+    {
+        return $this->template_category;
+    }
+
     /**
      * Get health profession title if applicable.
      */

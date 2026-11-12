@@ -37,6 +37,7 @@ class PermohonanCreateTest extends TestCase
         parent::setUp();
 
         Storage::fake('public');
+        Storage::fake('local');
 
         $this->pemohonRole = Role::firstOrCreate(['name' => 'Pemohon']);
 
@@ -314,7 +315,7 @@ class PermohonanCreateTest extends TestCase
 
         $this->assertNotNull($dokumen);
         $this->assertEquals('str-bidan.pdf', $dokumen->nama_file);
-        Storage::disk('public')->assertExists($dokumen->file_path);
+        Storage::disk('local')->assertExists($dokumen->file_path);
 
         // Assert RiwayatPermohonan log exists
         $riwayat = RiwayatPermohonan::where('permohonan_id', $permohonan->id)

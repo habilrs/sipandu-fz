@@ -22,6 +22,13 @@ class Index extends Component
         Gate::authorize('access-dashboard');
     }
 
+    public function mount(): void
+    {
+        if (Auth::user()?->isPemohon()) {
+            $this->redirectRoute('permohonan.index');
+        }
+    }
+
     /**
      * Render the dashboard view with statistics.
      */

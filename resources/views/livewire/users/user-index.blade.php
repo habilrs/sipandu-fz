@@ -1,4 +1,10 @@
 <div>
+    @if (session()->has('error'))
+        <div class="alert alert-danger mb-3">{{ session('error') }}</div>
+    @endif
+    @if (session()->has('success'))
+        <div class="alert alert-success mb-3">{{ session('success') }}</div>
+    @endif
     <!-- Page Header Banner -->
     <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>

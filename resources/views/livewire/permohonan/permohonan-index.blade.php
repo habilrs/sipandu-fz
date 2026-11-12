@@ -250,7 +250,7 @@
     @endif
 
     <!-- Detail Permohonan & Tahapan Workflow -->
-    @if($isDetailPage && $isDetailModalOpen && $selectedPermohonan)
+    @if($isDetailModalOpen && $selectedPermohonan)
         <section class="table-card-custom p-0 overflow-hidden mb-4">
                     <div class="bg-light border-bottom px-4 py-3 d-flex justify-content-between align-items-center gap-3">
                         <div>
@@ -1203,11 +1203,25 @@
                             <div style="position: relative; z-index: 1;">
                                 <x-surat-izin.kop />
 
-                                @if($selectedPermohonan->jenisIzin?->templateSurat)
-                            <div class="surat-template-content">{!! $selectedPermohonan->izinTerbit?->hasSignature() ? $selectedPermohonan->izinTerbit->isi_surat_terbit : $selectedPermohonan->jenisIzin->templateSurat->renderFor($selectedPermohonan) !!}</div>
+                                @if($selectedPermohonan->kategori_template === 'kesehatan')
+                                    <x-surat-izin.kesehatan :selectedPermohonan="$selectedPermohonan" :kadisUser="$kadisUser ?? null" />
+                                @elseif($selectedPermohonan->izinTerbit?->isi_surat_terbit)
+                                    <div class="surat-template-content">{!! $selectedPermohonan->izinTerbit->isi_surat_terbit !!}</div>
+                                @elseif($selectedPermohonan->jenisIzin?->templateSurat)
+                                    <div class="surat-template-content">{!! $selectedPermohonan->jenisIzin->templateSurat->renderFor($selectedPermohonan) !!}</div>
                                 @else
-                                    <div class="alert alert-warning" role="status">
-                                        Template surat untuk jenis izin ini belum dibuat. Hubungi administrator untuk mengisi menu Template Surat.
+                                    <div class="surat-template-content">
+                                        <div class="text-center mb-4">
+                                            <h5 class="fw-bold mb-1">SURAT KEPUTUSAN KEPALA DINAS</h5>
+                                            <div>Nomor: {{ $selectedPermohonan->izinTerbit?->nomor_izin ?? $selectedPermohonan->no_registrasi }}</div>
+                                        </div>
+                                        <p>Memberikan izin kepada:</p>
+                                        <table class="table table-bordered">
+                                            <tr><td style="width: 200px;">Nama Pemohon</td><td>{{ $selectedPermohonan->user?->name ?? '-' }}</td></tr>
+                                            <tr><td>Nama Usaha / Kegiatan</td><td>{{ $selectedPermohonan->nama_usaha }}</td></tr>
+                                            <tr><td>Lokasi Usaha</td><td>{{ $selectedPermohonan->lokasi_izin ?? $selectedPermohonan->alamat_usaha }}</td></tr>
+                                            <tr><td>Jenis Izin</td><td>{{ $selectedPermohonan->jenisIzin?->nama }}</td></tr>
+                                        </table>
                                     </div>
                                 @endif
 
@@ -1241,6 +1255,35 @@
                         <button type="button" class="btn-close" wire:click="closeRekomendasiModal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body p-4 bg-white">
+                        @if($rekomendasi)
+                            <div class="card bg-light border-0 mb-3 p-3 rounded-3">
+                                <div class="row g-2 small">
+                                    <div class="col-sm-6">
+                                        <span class="text-muted d-block">Nomor Rekomendasi:</span>
+                                        <strong class="text-dark">{{ $rekomendasi->nomor_rekomendasi ?: '-' }}</strong>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <span class="text-muted d-block">Nama Usaha:</span>
+                                        <strong class="text-dark">{{ $selectedPermohonan->nama_usaha }}</strong>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <span class="text-muted d-block">Status Rekomendasi:</span>
+                                        <span class="badge bg-success-subtle text-success">{{ $rekomendasi->status }}</span>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <span class="text-muted d-block">Tanggal:</span>
+                                        <span>{{ $rekomendasi->tanggal_rekomendasi ? $rekomendasi->tanggal_rekomendasi->translatedFormat('d F Y') : '-' }}</span>
+                                    </div>
+                                    @if($rekomendasi->catatan)
+                                        <div class="col-12 mt-2">
+                                            <span class="text-muted d-block">Catatan Teknis:</span>
+                                            <p class="mb-0 text-secondary">{{ $rekomendasi->catatan }}</p>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                        @endif
+
                         @if($rekomendasi?->file_rekomendasi)
                             <iframe
                                 src="{{ route('permohonan.rekomendasi.preview', $selectedPermohonan) }}"
@@ -1248,8 +1291,8 @@
                                 class="w-100 border rounded"
                                 style="height: 70vh; min-height: 480px;"
                             ></iframe>
-                        @else
-                            <div class="alert alert-light border mb-0">Surat rekomendasi PDF belum diunggah oleh OPD terkait.</div>
+                        @elseif(! $rekomendasi)
+                            <div class="alert alert-light border mb-0">Surat rekomendasi belum diterbitkan oleh OPD terkait.</div>
                         @endif
                     </div>
                     <div class="modal-footer bg-light border-0 px-4 py-3 d-flex justify-content-between">

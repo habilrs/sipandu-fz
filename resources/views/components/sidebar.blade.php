@@ -13,6 +13,7 @@ Role-based navigation:
     $isAdmin = $user?->isAdmin() ?? false;
     $isOpd = $user?->isOpd() ?? false;
     $isKadis = $user?->isKadis() ?? false;
+    $isPemohon = $user?->isPemohon() ?? false;
     $canManage = $isSuperAdmin || $isAdmin;
     $canExport = $canManage || ($isOpd && $user?->opd_id);
 @endphp
@@ -26,17 +27,19 @@ Role-based navigation:
     
     <!-- Navigation Menu (Scrollbar Hidden) -->
     <div class="flex-grow-1 overflow-y-auto" style="scrollbar-width: none; -ms-overflow-style: none;">
-        <div class="sidebar-menu-section">
-            <div class="sidebar-menu-title">Menu Utama</div>
-            <ul class="sidebar-menu-list">
-                <li class="sidebar-menu-item">
-                    <a href="{{ route('dashboard') }}" class="sidebar-menu-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" id="menu-overview" title="Dashboard">
-                        <i class="bi bi-grid-fill"></i>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
-            </ul>
-        </div>
+        @if(!$isPemohon)
+            <div class="sidebar-menu-section">
+                <div class="sidebar-menu-title">Menu Utama</div>
+                <ul class="sidebar-menu-list">
+                    <li class="sidebar-menu-item">
+                        <a href="{{ route('dashboard') }}" class="sidebar-menu-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" id="menu-overview" title="Dashboard">
+                            <i class="bi bi-grid-fill"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        @endif
 
         @if($canManage)
             <div class="sidebar-menu-section">
@@ -79,9 +82,9 @@ Role-based navigation:
                     </li>
                 @endif
                 <li class="sidebar-menu-item">
-                    <a href="{{ route('permohonan.index') }}" class="sidebar-menu-link {{ request()->routeIs('permohonan.index', 'permohonan.show') ? 'active' : '' }}" id="menu-permohonan" title="{{ $isOpd ? 'Permohonan Izin' : 'Riwayat Permohonan' }}">
+                    <a href="{{ route('permohonan.index') }}" class="sidebar-menu-link {{ request()->routeIs('permohonan.index', 'permohonan.show') ? 'active' : '' }}" id="menu-permohonan" title="Permohonan Izin">
                         <i class="bi bi-folder2-open"></i>
-                        <span>{{ $isOpd ? 'Permohonan Izin' : 'Riwayat Permohonan' }}</span>
+                        <span>Permohonan Izin</span>
                     </a>
                 </li>
                 @if($canExport)

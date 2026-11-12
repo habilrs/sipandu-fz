@@ -60,7 +60,7 @@ class PermohonanPolicy
 
         return ($permohonan->status === 'Pengecekan Akhir' && ($user->isAdmin() || $user->isSuperAdmin()))
             || ($permohonan->status === 'Approval Kabid' && $user->isKabid())
-            || ($permohonan->status === 'Menunggu Tanda Tangan Kepala Dinas' && $user->isKadis());
+            || (in_array($permohonan->status, ['Menunggu Tanda Tangan Kepala Dinas', 'Menunggu TTE Kepala Dinas'], true) && $user->isKadis());
     }
 
     /**
@@ -113,7 +113,7 @@ class PermohonanPolicy
     public function sign(User $user, Permohonan $permohonan): bool
     {
         return $user->isKadis()
-            && $permohonan->status === 'Menunggu Tanda Tangan Kepala Dinas'
+            && in_array($permohonan->status, ['Menunggu Tanda Tangan Kepala Dinas', 'Menunggu TTE Kepala Dinas'], true)
             && $permohonan->izinTerbit !== null
             && ! $permohonan->izinTerbit->hasSignature();
     }

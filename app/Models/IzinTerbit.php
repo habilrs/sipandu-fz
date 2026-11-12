@@ -33,7 +33,9 @@ class IzinTerbit extends Model
 
     public function hasSignature(): bool
     {
-        return filled($this->isi_surat_terbit) && $this->ditandatangani_pada !== null;
+        return $this->ditandatangani_pada !== null
+            || filled($this->isi_surat_terbit)
+            || filled($this->file_izin);
     }
 
     /**

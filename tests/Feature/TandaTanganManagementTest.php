@@ -71,6 +71,7 @@ class TandaTanganManagementTest extends TestCase
 
     public function test_kadis_can_upload_png_signature(): void
     {
+        Storage::fake('local');
         Storage::fake('public');
 
         $file = UploadedFile::fake()->image('signature.png', 300, 150);
@@ -83,11 +84,12 @@ class TandaTanganManagementTest extends TestCase
 
         $this->kadis->refresh();
         $this->assertNotNull($this->kadis->tanda_tangan);
-        Storage::disk('public')->assertExists($this->kadis->tanda_tangan);
+        Storage::disk('local')->assertExists($this->kadis->tanda_tangan);
     }
 
     public function test_kadis_can_save_canvas_signature(): void
     {
+        Storage::fake('local');
         Storage::fake('public');
 
         // 1x1 transparent png pixel in base64
@@ -100,12 +102,14 @@ class TandaTanganManagementTest extends TestCase
 
         $this->kadis->refresh();
         $this->assertNotNull($this->kadis->tanda_tangan);
-        Storage::disk('public')->assertExists($this->kadis->tanda_tangan);
+        Storage::disk('local')->assertExists($this->kadis->tanda_tangan);
     }
 
     public function test_kadis_can_delete_signature(): void
     {
+        Storage::fake('local');
         Storage::fake('public');
+        Storage::disk('local')->put('signatures/test_sig.png', 'dummy');
         Storage::disk('public')->put('signatures/test_sig.png', 'dummy');
 
         $this->kadis->update(['tanda_tangan' => 'signatures/test_sig.png']);
@@ -117,6 +121,7 @@ class TandaTanganManagementTest extends TestCase
 
         $this->kadis->refresh();
         $this->assertNull($this->kadis->tanda_tangan);
+        Storage::disk('local')->assertMissing('signatures/test_sig.png');
         Storage::disk('public')->assertMissing('signatures/test_sig.png');
     }
 
