@@ -102,7 +102,7 @@ class Captcha
         $length = strlen($code);
         $charWidth = $width / ($length + 1);
 
-        $colors = ['#B4F105', '#FFFFFF', '#6EE7B7', '#A5F3FC', '#FDE047', '#E2E8F0'];
+        $colors = ['#5EEAD4', '#FFFFFF', '#60A5FA', '#A5F3FC', '#DBEAFE', '#E2E8F0'];
 
         $elements = [];
 
@@ -144,7 +144,7 @@ class Captcha
         }
 
         return sprintf(
-            '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" style="background:#072F1F;border-radius:8px;user-select:none;">%s</svg>',
+            '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" style="background:#0F2A4A;border-radius:8px;user-select:none;">%s</svg>',
             $width, $height, $width, $height, implode('', $elements)
         );
     }

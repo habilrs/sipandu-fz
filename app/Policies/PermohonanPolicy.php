@@ -14,6 +14,7 @@ class PermohonanPolicy
     {
         return $user->isPemohon()
             || $user->isOpd()
+            || $user->isPetugas()
             || $user->isAdmin()
             || $user->isSuperAdmin()
             || $user->isKabid()
@@ -35,6 +36,7 @@ class PermohonanPolicy
         }
 
         return $user->isAdmin()
+            || $user->isPetugas()
             || $user->isSuperAdmin()
             || $user->isKabid()
             || $user->isKadis();
@@ -78,6 +80,11 @@ class PermohonanPolicy
         return $this->view($user, $permohonan);
     }
 
+    public function viewTechnicalRecommendation(User $user, Permohonan $permohonan): bool
+    {
+        return ! $user->isPetugas() && $this->view($user, $permohonan);
+    }
+
     public function uploadRecommendation(User $user, Permohonan $permohonan): bool
     {
         if (! $user->isOpd() || $user->opd_id === null || (int) $user->opd_id !== (int) $permohonan->jenisIzin?->opd_id) {
@@ -88,6 +95,21 @@ class PermohonanPolicy
 
         return $permohonan->status === 'Survei Lapangan'
             || ($permohonan->status === 'Pengecekan Akhir' && ! $latestRecommendation?->file_rekomendasi);
+    }
+
+    public function submitSurvey(User $user, Permohonan $permohonan): bool
+    {
+        if ($user->isAdmin() || $user->isSuperAdmin()) {
+            return true;
+        }
+
+        $jenisIzin = $permohonan->jenisIzin;
+
+        return $user->isOpd()
+            && $user->opd_id !== null
+            && $jenisIzin?->opd_id !== null
+            && $jenisIzin->opd !== null
+            && (int) $user->opd_id === (int) $jenisIzin->opd_id;
     }
 
     public function reviewAdministration(User $user, Permohonan $permohonan): bool

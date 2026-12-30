@@ -136,17 +136,21 @@ class PermohonanCreateTest extends TestCase
     }
 
     /**
-     * Step 1 advances to Step 2 when valid.
+     * Step 1 accepts applicant names containing letters and spaces.
      */
-    public function test_step_1_advances_to_step_2_when_valid(): void
+    public function test_step_1_accepts_applicant_name_with_letters_and_spaces(): void
     {
         Livewire::actingAs($this->pemohon)
             ->test(PermohonanCreate::class)
             ->set('jenis_izin_id', $this->jenisIzin->id)
+            ->set('nama_pemohon', 'Budi Santoso')
+            ->set('nik_pemohon', '3201234567890001')
+            ->set('telepon_pemohon', '081234567890')
             ->set('nama_usaha', 'Klinik Bidan Sehat')
             ->set('alamat_usaha', 'Jl. Merdeka No. 10')
             ->call('nextStep')
             ->assertHasNoErrors()
+            ->assertSet('nama_pemohon', 'Budi Santoso')
             ->assertSet('currentStep', 2);
     }
 

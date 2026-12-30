@@ -91,7 +91,7 @@
 
                             <!-- Pengguna OPD -->
                             <td class="text-center" style="padding: 0.85rem 0.5rem; white-space: nowrap;">
-                                <span class="badge d-inline-flex align-items-center" style="background-color: rgba(7, 47, 31, 0.08); color: var(--brand-forest-dark); font-size: 0.75rem; padding: 0.35rem 0.6rem; border-radius: var(--radius-sm);" title="{{ $opd->users_count }} Akun Pengguna Terkait">
+                                <span class="badge d-inline-flex align-items-center" style="background-color: rgba(29, 99, 220, 0.08); color: var(--brand-navy); font-size: 0.75rem; padding: 0.35rem 0.6rem; border-radius: var(--radius-sm);" title="{{ $opd->users_count }} Akun Pengguna Terkait">
                                     <i class="bi bi-people me-2"></i> {{ $opd->users_count }}
                                 </span>
                             </td>

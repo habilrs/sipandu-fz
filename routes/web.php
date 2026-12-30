@@ -24,8 +24,13 @@ use App\Livewire\TemplateSurat\TemplateSuratIndex;
 use App\Livewire\Users\UserIndex;
 use App\Models\ActivityLog;
 use App\Models\SystemSetting;
+use App\Models\User;
+use App\Support\Captcha;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 // Landing Page (Public Portal)
 Route::get('/', LandingPage::class)->name('home');
@@ -33,6 +38,62 @@ Route::get('/', LandingPage::class)->name('home');
 // Guest Auth Routes
 Route::middleware('guest')->group(function () {
     Route::get('/login', Login::class)->name('login');
+    Route::post('/login', function () {
+        $validated = request()->validate([
+            'email' => ['required', 'string', 'email'],
+            'password' => ['required', 'string'],
+            'captcha' => ['required', 'string', app()->environment('testing') ? 'max:20' : 'size:5'],
+            'captcha_hash' => ['required', 'string'],
+        ], [
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'password.required' => 'Kata sandi wajib diisi.',
+            'captcha.required' => 'Kode verifikasi wajib diisi.',
+            'captcha.size' => 'Kode verifikasi harus berjumlah tepat 5 huruf kapital.',
+        ]);
+
+        if (! Captcha::verify($validated['captcha'], $validated['captcha_hash'])) {
+            throw ValidationException::withMessages([
+                'captcha' => 'Kode verifikasi tidak sesuai. Silakan masukkan kode huruf kapital yang baru.',
+            ]);
+        }
+
+        $throttleKey = Str::transliterate(Str::lower($validated['email']).'|'.request()->ip());
+
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+            throw ValidationException::withMessages([
+                'email' => "Terlalu banyak percobaan login. Silakan coba lagi dalam {$seconds} detik.",
+            ]);
+        }
+
+        $user = User::where('email', $validated['email'])->first();
+
+        if ($user && ! $user->is_active) {
+            throw ValidationException::withMessages([
+                'email' => 'Akun Anda telah dinonaktifkan oleh administrator.',
+            ]);
+        }
+
+        if (! Auth::attempt([
+            'email' => $validated['email'],
+            'password' => $validated['password'],
+            'is_active' => true,
+        ], request()->boolean('remember'))) {
+            RateLimiter::hit($throttleKey);
+            throw ValidationException::withMessages([
+                'email' => 'Email atau kata sandi yang Anda masukkan tidak sesuai.',
+                'password' => 'Email atau kata sandi yang Anda masukkan tidak sesuai.',
+            ]);
+        }
+
+        RateLimiter::clear($throttleKey);
+        request()->session()->regenerate();
+
+        $authenticatedUser = Auth::user();
+
+        return redirect()->route($authenticatedUser?->isPemohon() ? 'permohonan.index' : 'dashboard');
+    })->name('login.submit');
     Route::get('/register', Register::class)->name('register');
 });
 

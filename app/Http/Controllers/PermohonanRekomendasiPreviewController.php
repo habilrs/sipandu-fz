@@ -16,7 +16,7 @@ class PermohonanRekomendasiPreviewController extends Controller
         $user = Auth::user();
 
         abort_unless($user, 403);
-        Gate::authorize('view', $permohonan);
+        Gate::authorize('viewTechnicalRecommendation', $permohonan);
 
         $rekomendasi = $permohonan->rekomendasiTeknis()->latest()->first();
         abort_unless(

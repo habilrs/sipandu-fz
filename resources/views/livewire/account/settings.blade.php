@@ -10,7 +10,7 @@
         <div class="col-lg-4">
             <section class="table-card-custom h-100 p-4" aria-labelledby="security-info-title">
                 <div class="d-flex align-items-center gap-3 mb-3">
-                    <span class="d-flex align-items-center justify-content-center rounded-3" style="width: 46px; height: 46px; background: rgba(7, 47, 31, .08); color: var(--brand-forest-dark);">
+                    <span class="d-flex align-items-center justify-content-center rounded-3" style="width: 46px; height: 46px; background: rgba(29, 99, 220, .08); color: var(--brand-navy);">
                         <i class="bi bi-shield-lock fs-5" aria-hidden="true"></i>
                     </span>
                     <div>

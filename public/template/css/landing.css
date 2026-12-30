@@ -8,27 +8,27 @@
    1. ROOT VARIABLES & LANDING ACCENTS
    --------------------------------------------------------------------- */
 :root {
-    --landing-bg-dark: #051C12;
-    --landing-forest: #072F1F;
-    --landing-forest-deep: #03140D;
-    --landing-forest-light: #0D4830;
-    --landing-forest-card: rgba(7, 47, 31, 0.75);
-    --landing-lime: #B4F105;
-    --landing-lime-hover: #c4fb14;
-    --landing-lime-glow: rgba(180, 241, 5, 0.35);
-    --landing-lime-subtle: rgba(180, 241, 5, 0.08);
+    --landing-bg-dark: #0F2A4A;
+    --landing-forest: #0F2A4A;
+    --landing-forest-deep: #0F2A4A;
+    --landing-forest-light: #163B63;
+    --landing-forest-card: rgba(15, 42, 74, 0.75);
+    --landing-lime: #1D63DC;
+    --landing-lime-hover: #1D63DC;
+    --landing-lime-glow: rgba(29, 99, 220, 0.35);
+    --landing-lime-subtle: rgba(29, 99, 220, 0.08);
     --landing-surface: #FFFFFF;
-    --landing-surface-muted: #F4F6F5;
-    --landing-border: rgba(7, 47, 31, 0.08);
+    --landing-surface-muted: #F8FAFC;
+    --landing-border: #E2E8F0;
     --landing-border-dark: rgba(255, 255, 255, 0.12);
-    --landing-text-dark: #072F1F;
-    --landing-text-muted: #5A6D63;
+    --landing-text-dark: #0F2A4A;
+    --landing-text-muted: #64748B;
     --landing-radius-card: 20px;
     --landing-radius-pill: 9999px;
-    --landing-shadow-sm: 0 4px 20px rgba(5, 28, 18, 0.04);
-    --landing-shadow-md: 0 12px 36px rgba(5, 28, 18, 0.08);
-    --landing-shadow-lg: 0 24px 60px rgba(5, 28, 18, 0.14);
-    --landing-shadow-glow: 0 0 40px rgba(180, 241, 5, 0.25);
+    --landing-shadow-sm: 0 4px 20px rgba(15, 42, 74, 0.04);
+    --landing-shadow-md: 0 12px 36px rgba(15, 42, 74, 0.08);
+    --landing-shadow-lg: 0 24px 60px rgba(15, 42, 74, 0.14);
+    --landing-shadow-glow: 0 0 40px rgba(29, 99, 220, 0.25);
 }
 
 html {
@@ -36,10 +36,9 @@ html {
 }
 
 body.landing-body {
-    background-color: #F8FAF9;
+    background-color: #F8FAFC;
     color: var(--landing-text-dark);
     font-family: 'Plus Jakarta Sans', sans-serif;
-    overflow-x: hidden;
     position: relative;
 }
 
@@ -66,11 +65,11 @@ body.landing-body {
 
 @keyframes pulseGlow {
     0%, 100% {
-        box-shadow: 0 0 20px rgba(180, 241, 5, 0.25);
+        box-shadow: 0 0 20px rgba(29, 99, 220, 0.25);
         opacity: 0.9;
     }
     50% {
-        box-shadow: 0 0 45px rgba(180, 241, 5, 0.55);
+        box-shadow: 0 0 45px rgba(29, 99, 220, 0.55);
         opacity: 1;
     }
 }
@@ -87,15 +86,15 @@ body.landing-body {
 @keyframes pulseDot {
     0% {
         transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+        box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.7);
     }
     70% {
         transform: scale(1);
-        box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+        box-shadow: 0 0 0 10px rgba(13, 148, 136, 0);
     }
     100% {
         transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+        box-shadow: 0 0 0 0 rgba(13, 148, 136, 0);
     }
 }
 
@@ -148,7 +147,7 @@ body.landing-body {
     right: -5%;
     width: 600px;
     height: 600px;
-    background: radial-gradient(circle, #B4F105 0%, rgba(180, 241, 5, 0.1) 70%, transparent 100%);
+    background: radial-gradient(circle, #1D63DC 0%, rgba(29, 99, 220, 0.1) 70%, transparent 100%);
     animation: floatSlow 18s ease-in-out infinite;
 }
 
@@ -157,7 +156,7 @@ body.landing-body {
     left: -10%;
     width: 550px;
     height: 550px;
-    background: radial-gradient(circle, #10B981 0%, rgba(7, 47, 31, 0.2) 70%, transparent 100%);
+    background: radial-gradient(circle, #0D9488 0%, rgba(15, 42, 74, 0.2) 70%, transparent 100%);
     animation: floatReverse 22s ease-in-out infinite;
 }
 
@@ -166,7 +165,7 @@ body.landing-body {
     right: -8%;
     width: 500px;
     height: 500px;
-    background: radial-gradient(circle, #B4F105 0%, rgba(7, 47, 31, 0.15) 70%, transparent 100%);
+    background: radial-gradient(circle, #1D63DC 0%, rgba(15, 42, 74, 0.15) 70%, transparent 100%);
     animation: floatSlow 20s ease-in-out infinite;
 }
 
@@ -178,8 +177,8 @@ body.landing-body {
     top: 0;
     z-index: 1040;
     padding: 0.85rem 0;
-    background: #051C12;
-    background: rgba(5, 28, 18, 0.95);
+    background: #0F2A4A;
+    background: rgba(15, 42, 74, 0.95);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -191,7 +190,7 @@ body.landing-body {
     padding: 0.65rem 0;
     background: rgba(3, 18, 11, 0.98);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-    border-bottom: 1px solid rgba(180, 241, 5, 0.2);
+    border-bottom: 1px solid rgba(29, 99, 220, 0.2);
 }
 
 .landing-nav-container {
@@ -212,13 +211,13 @@ body.landing-body {
     height: 44px;
     border-radius: 12px;
     background: linear-gradient(135deg, var(--landing-forest) 0%, var(--landing-forest-deep) 100%);
-    border: 1px solid rgba(180, 241, 5, 0.4);
+    border: 1px solid rgba(29, 99, 220, 0.4);
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--landing-lime);
     font-size: 1.4rem;
-    box-shadow: 0 4px 15px rgba(180, 241, 5, 0.2);
+    box-shadow: 0 4px 15px rgba(29, 99, 220, 0.2);
     transition: transform 0.3s ease;
 }
 
@@ -347,13 +346,13 @@ body.landing-body {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    box-shadow: 0 4px 18px rgba(180, 241, 5, 0.25);
+    box-shadow: 0 4px 18px rgba(29, 99, 220, 0.25);
 }
 
 .btn-nav-primary:hover {
     background: var(--landing-lime-hover) !important;
     color: var(--landing-forest-deep) !important;
-    box-shadow: 0 6px 24px rgba(180, 241, 5, 0.4);
+    box-shadow: 0 6px 24px rgba(29, 99, 220, 0.4);
     transform: translateY(-2px);
 }
 
@@ -362,7 +361,7 @@ body.landing-body {
    --------------------------------------------------------------------- */
 .landing-hero-section {
     position: relative;
-    background: linear-gradient(180deg, #051C12 0%, #072F1F 55%, #0A3C28 100%);
+    background: linear-gradient(180deg, #0F2A4A 0%, #0F2A4A 55%, #163B63 100%);
     color: #FFFFFF;
     padding-top: 2.5rem;
     padding-bottom: 6rem;
@@ -374,8 +373,8 @@ body.landing-body {
     position: absolute;
     inset: 0;
     background-image: 
-        radial-gradient(circle at 20% 30%, rgba(180, 241, 5, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.15) 0%, transparent 45%);
+        radial-gradient(circle at 20% 30%, rgba(29, 99, 220, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(13, 148, 136, 0.15) 0%, transparent 45%);
     pointer-events: none;
 }
 
@@ -384,7 +383,7 @@ body.landing-body {
     align-items: center;
     gap: 0.65rem;
     background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(180, 241, 5, 0.3);
+    border: 1px solid rgba(29, 99, 220, 0.3);
     padding: 0.45rem 1.15rem;
     border-radius: var(--landing-radius-pill);
     font-size: 0.825rem;
@@ -428,7 +427,7 @@ body.landing-body {
     left: 0;
     width: 100%;
     height: 8px;
-    background: rgba(180, 241, 5, 0.25);
+    background: rgba(29, 99, 220, 0.25);
     border-radius: 4px;
     z-index: -1;
 }
@@ -463,14 +462,14 @@ body.landing-body {
     align-items: center;
     gap: 0.65rem;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 8px 30px rgba(180, 241, 5, 0.35);
+    box-shadow: 0 8px 30px rgba(29, 99, 220, 0.35);
 }
 
 .btn-hero-primary:hover {
     background: var(--landing-lime-hover);
     color: var(--landing-forest-deep);
     transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 12px 40px rgba(180, 241, 5, 0.5);
+    box-shadow: 0 12px 40px rgba(29, 99, 220, 0.5);
 }
 
 .btn-hero-secondary {
@@ -532,8 +531,8 @@ body.landing-body {
 
 /* Central Showcase Card */
 .landing-hero-main-card {
-    background: rgba(7, 47, 31, 0.85);
-    border: 1px solid rgba(180, 241, 5, 0.25);
+    background: rgba(15, 42, 74, 0.85);
+    border: 1px solid rgba(29, 99, 220, 0.25);
     border-radius: 24px;
     padding: 2rem;
     box-shadow: 0 30px 70px rgba(3, 18, 12, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -552,7 +551,7 @@ body.landing-body {
     right: 0;
     width: 180px;
     height: 180px;
-    background: radial-gradient(circle, rgba(180, 241, 5, 0.2) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(29, 99, 220, 0.2) 0%, transparent 70%);
     pointer-events: none;
 }
 
@@ -577,7 +576,7 @@ body.landing-body {
 .hero-card-status {
     font-size: 0.72rem;
     font-weight: 700;
-    background: rgba(34, 197, 94, 0.2);
+    background: rgba(13, 148, 136, 0.2);
     color: #4ade80;
     border: 1px solid rgba(74, 222, 128, 0.3);
     padding: 0.2rem 0.65rem;
@@ -590,7 +589,7 @@ body.landing-body {
 /* Floating interactive pill cards */
 .landing-floating-card {
     position: absolute;
-    background: rgba(5, 28, 18, 0.9);
+    background: rgba(15, 42, 74, 0.9);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 16px;
     padding: 0.85rem 1.25rem;
@@ -632,15 +631,15 @@ body.landing-body {
 }
 
 .floating-icon-lime {
-    background: rgba(180, 241, 5, 0.15);
+    background: rgba(29, 99, 220, 0.15);
     color: var(--landing-lime);
-    border: 1px solid rgba(180, 241, 5, 0.3);
+    border: 1px solid rgba(29, 99, 220, 0.3);
 }
 
 .floating-icon-emerald {
-    background: rgba(16, 185, 129, 0.15);
+    background: rgba(13, 148, 136, 0.15);
     color: #34d399;
-    border: 1px solid rgba(16, 185, 129, 0.3);
+    border: 1px solid rgba(13, 148, 136, 0.3);
 }
 
 .floating-card-info {
@@ -668,8 +667,8 @@ body.landing-body {
     background: #FFFFFF;
     border-radius: 20px;
     padding: 1.75rem;
-    box-shadow: 0 15px 45px rgba(5, 28, 18, 0.1);
-    border: 1px solid rgba(7, 47, 31, 0.08);
+    box-shadow: 0 15px 45px rgba(15, 42, 74, 0.1);
+    border: 1px solid rgba(15, 42, 74, 0.08);
     position: relative;
     transition: all 0.3s ease;
 }
@@ -677,7 +676,7 @@ body.landing-body {
 .tracker-search-group {
     display: flex;
     align-items: center;
-    background: #F4F6F5;
+    background: #F8FAFC;
     border: 2px solid #E5EAE8;
     border-radius: 14px;
     padding: 0.35rem 0.5rem 0.35rem 1.1rem;
@@ -687,7 +686,7 @@ body.landing-body {
 .tracker-search-group:focus-within {
     background: #FFFFFF;
     border-color: var(--landing-forest);
-    box-shadow: 0 0 0 4px rgba(7, 47, 31, 0.08);
+    box-shadow: 0 0 0 4px rgba(15, 42, 74, 0.08);
 }
 
 .tracker-search-input {
@@ -739,7 +738,7 @@ body.landing-body {
 
 .sample-pill-btn {
     background: #EDF3F0;
-    border: 1px solid rgba(7, 47, 31, 0.08);
+    border: 1px solid rgba(15, 42, 74, 0.08);
     color: var(--landing-forest);
     padding: 0.2rem 0.65rem;
     border-radius: 6px;
@@ -759,8 +758,8 @@ body.landing-body {
 .tracking-result-panel {
     background: #FFFFFF;
     border-radius: 22px;
-    border: 1px solid rgba(7, 47, 31, 0.1);
-    box-shadow: 0 16px 50px rgba(5, 28, 18, 0.08);
+    border: 1px solid rgba(15, 42, 74, 0.1);
+    box-shadow: 0 16px 50px rgba(15, 42, 74, 0.08);
     overflow: hidden;
     margin-top: 2rem;
     animation: floatSlow 0.4s ease-out;
@@ -854,14 +853,14 @@ body.landing-body {
     background: var(--landing-forest);
     border-color: var(--landing-forest);
     color: var(--landing-lime);
-    box-shadow: 0 0 0 4px rgba(7, 47, 31, 0.12);
+    box-shadow: 0 0 0 4px rgba(15, 42, 74, 0.12);
 }
 
 .stepper-node.active .stepper-circle {
     background: var(--landing-lime);
     border-color: var(--landing-forest);
     color: var(--landing-forest);
-    box-shadow: 0 0 0 6px rgba(180, 241, 5, 0.35);
+    box-shadow: 0 0 0 6px rgba(29, 99, 220, 0.35);
     animation: pulseDot 2s infinite;
 }
 
@@ -894,10 +893,10 @@ body.landing-body {
 
 .landing-stat-card {
     background: #FFFFFF;
-    border: 1px solid rgba(7, 47, 31, 0.08);
+    border: 1px solid rgba(15, 42, 74, 0.08);
     border-radius: 20px;
     padding: 1.75rem 1.5rem;
-    box-shadow: 0 10px 30px rgba(5, 28, 18, 0.06);
+    box-shadow: 0 10px 30px rgba(15, 42, 74, 0.06);
     display: flex;
     align-items: center;
     gap: 1.25rem;
@@ -907,8 +906,8 @@ body.landing-body {
 
 .landing-stat-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 20px 45px rgba(5, 28, 18, 0.1);
-    border-color: rgba(7, 47, 31, 0.16);
+    box-shadow: 0 20px 45px rgba(15, 42, 74, 0.1);
+    border-color: rgba(15, 42, 74, 0.16);
 }
 
 .stat-icon-wrap {
@@ -966,7 +965,7 @@ body.landing-body {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    background: rgba(7, 47, 31, 0.08);
+    background: rgba(15, 42, 74, 0.08);
     color: var(--landing-forest);
     padding: 0.35rem 0.95rem;
     border-radius: var(--landing-radius-pill);
@@ -1001,10 +1000,10 @@ body.landing-body {
 
 .workflow-card {
     background: #FFFFFF;
-    border: 1px solid rgba(7, 47, 31, 0.08);
+    border: 1px solid rgba(15, 42, 74, 0.08);
     border-radius: 22px;
     padding: 2.25rem 1.6rem 2rem;
-    box-shadow: 0 10px 30px rgba(5, 28, 18, 0.04);
+    box-shadow: 0 10px 30px rgba(15, 42, 74, 0.04);
     position: relative;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     display: flex;
@@ -1013,8 +1012,8 @@ body.landing-body {
 
 .workflow-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 20px 45px rgba(5, 28, 18, 0.1);
-    border-color: rgba(7, 47, 31, 0.25);
+    box-shadow: 0 20px 45px rgba(15, 42, 74, 0.1);
+    border-color: rgba(15, 42, 74, 0.25);
 }
 
 .workflow-step-num {
@@ -1031,7 +1030,7 @@ body.landing-body {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(7, 47, 31, 0.25);
+    box-shadow: 0 4px 12px rgba(15, 42, 74, 0.25);
     transition: transform 0.3s ease;
 }
 
@@ -1079,10 +1078,10 @@ body.landing-body {
    --------------------------------------------------------------------- */
 .catalog-filter-bar {
     background: #FFFFFF;
-    border: 1px solid rgba(7, 47, 31, 0.08);
+    border: 1px solid rgba(15, 42, 74, 0.08);
     border-radius: 18px;
     padding: 1rem 1.25rem;
-    box-shadow: 0 8px 25px rgba(5, 28, 18, 0.04);
+    box-shadow: 0 8px 25px rgba(15, 42, 74, 0.04);
     margin-bottom: 2.25rem;
     display: flex;
     align-items: center;
@@ -1111,7 +1110,7 @@ body.landing-body {
     padding: 0.65rem 1rem 0.65rem 2.6rem;
     border-radius: 12px;
     border: 1.5px solid #E5EAE8;
-    background: #F8FAF9;
+    background: #F8FAFC;
     font-size: 0.88rem;
     font-weight: 600;
     color: var(--landing-forest-deep);
@@ -1122,7 +1121,7 @@ body.landing-body {
 .catalog-search-input:focus {
     background: #FFFFFF;
     border-color: var(--landing-forest);
-    box-shadow: 0 0 0 3px rgba(7, 47, 31, 0.08);
+    box-shadow: 0 0 0 3px rgba(15, 42, 74, 0.08);
 }
 
 .catalog-chips-group {
@@ -1133,7 +1132,7 @@ body.landing-body {
 }
 
 .filter-chip-btn {
-    border: 1px solid rgba(7, 47, 31, 0.12);
+    border: 1px solid rgba(15, 42, 74, 0.12);
     background: #FFFFFF;
     color: var(--landing-forest);
     padding: 0.45rem 1rem;
@@ -1153,7 +1152,7 @@ body.landing-body {
     background: var(--landing-forest);
     color: var(--landing-lime);
     border-color: var(--landing-forest);
-    box-shadow: 0 4px 12px rgba(7, 47, 31, 0.2);
+    box-shadow: 0 4px 12px rgba(15, 42, 74, 0.2);
 }
 
 .catalog-grid {
@@ -1164,10 +1163,10 @@ body.landing-body {
 
 .catalog-card {
     background: #FFFFFF;
-    border: 1px solid rgba(7, 47, 31, 0.08);
+    border: 1px solid rgba(15, 42, 74, 0.08);
     border-radius: 20px;
     padding: 1.75rem;
-    box-shadow: 0 8px 24px rgba(5, 28, 18, 0.04);
+    box-shadow: 0 8px 24px rgba(15, 42, 74, 0.04);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1177,8 +1176,8 @@ body.landing-body {
 
 .catalog-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 20px 45px rgba(5, 28, 18, 0.1);
-    border-color: rgba(7, 47, 31, 0.2);
+    box-shadow: 0 20px 45px rgba(15, 42, 74, 0.1);
+    border-color: rgba(15, 42, 74, 0.2);
 }
 
 .catalog-card-header {
@@ -1253,7 +1252,7 @@ body.landing-body {
     width: 100%;
     background: #F4F8F6;
     color: var(--landing-forest);
-    border: 1px solid rgba(7, 47, 31, 0.1);
+    border: 1px solid rgba(15, 42, 74, 0.1);
     padding: 0.65rem 1rem;
     border-radius: 12px;
     font-size: 0.85rem;
@@ -1276,7 +1275,7 @@ body.landing-body {
    11. FEATURES & VALUE PROPOSITIONS (KEUNGGULAN SISTEM)
    --------------------------------------------------------------------- */
 .landing-features-section {
-    background: linear-gradient(180deg, #072F1F 0%, #051C12 100%);
+    background: linear-gradient(180deg, #0F2A4A 0%, #0F2A4A 100%);
     color: #FFFFFF;
     position: relative;
     overflow: hidden;
@@ -1316,14 +1315,14 @@ body.landing-body {
     width: 52px;
     height: 52px;
     border-radius: 14px;
-    background: rgba(180, 241, 5, 0.15);
+    background: rgba(29, 99, 220, 0.15);
     color: var(--landing-lime);
     font-size: 1.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 1.35rem;
-    border: 1px solid rgba(180, 241, 5, 0.25);
+    border: 1px solid rgba(29, 99, 220, 0.25);
 }
 
 .feature-box-title {
@@ -1350,10 +1349,10 @@ body.landing-body {
 
 .opd-card {
     background: #FFFFFF;
-    border: 1px solid rgba(7, 47, 31, 0.08);
+    border: 1px solid rgba(15, 42, 74, 0.08);
     border-radius: 18px;
     padding: 1.5rem;
-    box-shadow: 0 6px 20px rgba(5, 28, 18, 0.03);
+    box-shadow: 0 6px 20px rgba(15, 42, 74, 0.03);
     transition: all 0.25s ease;
     display: flex;
     flex-direction: column;
@@ -1362,8 +1361,8 @@ body.landing-body {
 
 .opd-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 16px 36px rgba(5, 28, 18, 0.08);
-    border-color: rgba(7, 47, 31, 0.2);
+    box-shadow: 0 16px 36px rgba(15, 42, 74, 0.08);
+    border-color: rgba(15, 42, 74, 0.2);
 }
 
 .opd-icon-badge {
@@ -1425,17 +1424,17 @@ body.landing-body {
 
 .landing-accordion-item {
     background: #FFFFFF;
-    border: 1px solid rgba(7, 47, 31, 0.08);
+    border: 1px solid rgba(15, 42, 74, 0.08);
     border-radius: 16px !important;
     margin-bottom: 1rem;
     overflow: hidden;
-    box-shadow: 0 4px 15px rgba(5, 28, 18, 0.02);
+    box-shadow: 0 4px 15px rgba(15, 42, 74, 0.02);
     transition: all 0.25s ease;
 }
 
 .landing-accordion-item:hover {
-    border-color: rgba(7, 47, 31, 0.2);
-    box-shadow: 0 8px 25px rgba(5, 28, 18, 0.06);
+    border-color: rgba(15, 42, 74, 0.2);
+    box-shadow: 0 8px 25px rgba(15, 42, 74, 0.06);
 }
 
 .landing-accordion-button {
@@ -1450,7 +1449,7 @@ body.landing-body {
 }
 
 .landing-accordion-button:not(.collapsed) {
-    background: #F8FAF9;
+    background: #F8FAFC;
     color: var(--landing-forest);
 }
 
@@ -1466,14 +1465,14 @@ body.landing-body {
    14. CALL TO ACTION BANNER (CTA)
    --------------------------------------------------------------------- */
 .landing-cta-banner {
-    background: linear-gradient(135deg, #051C12 0%, #072F1F 100%);
+    background: linear-gradient(135deg, #0F2A4A 0%, #0F2A4A 100%);
     border-radius: 28px;
     padding: 4rem 3.5rem;
     color: #FFFFFF;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 30px 70px rgba(5, 28, 18, 0.25);
-    border: 1px solid rgba(180, 241, 5, 0.25);
+    box-shadow: 0 30px 70px rgba(15, 42, 74, 0.25);
+    border: 1px solid rgba(29, 99, 220, 0.25);
 }
 
 .cta-bg-asterisk {
@@ -1482,7 +1481,7 @@ body.landing-body {
     top: -60px;
     width: 320px;
     height: 320px;
-    color: rgba(180, 241, 5, 0.06);
+    color: rgba(29, 99, 220, 0.06);
     pointer-events: none;
     animation: asteriskSpinSlow 40s infinite linear;
 }
@@ -1507,7 +1506,7 @@ body.landing-body {
    15. FOOTER COMPREHENSIVE
    --------------------------------------------------------------------- */
 .landing-footer {
-    background: #03140D;
+    background: #0F2A4A;
     color: rgba(255, 255, 255, 0.75);
     padding: 4.5rem 0 2rem;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -1619,7 +1618,7 @@ body.landing-body {
     z-index: 1020;
     background: var(--landing-forest);
     color: var(--landing-lime);
-    border: 1px solid rgba(180, 241, 5, 0.3);
+    border: 1px solid rgba(29, 99, 220, 0.3);
     width: 44px;
     height: 44px;
     border-radius: 12px;
@@ -1650,8 +1649,8 @@ body.landing-body {
    --------------------------------------------------------------------- */
 .landing-modal-content {
     border-radius: 24px;
-    border: 1px solid rgba(7, 47, 31, 0.1);
-    box-shadow: 0 25px 60px rgba(5, 28, 18, 0.2);
+    border: 1px solid rgba(15, 42, 74, 0.1);
+    box-shadow: 0 25px 60px rgba(15, 42, 74, 0.2);
     overflow: hidden;
 }
 
@@ -1685,7 +1684,7 @@ body.landing-body {
     align-items: flex-start;
     gap: 0.85rem;
     padding: 0.85rem 1rem;
-    background: #F8FAF9;
+    background: #F8FAFC;
     border: 1px solid #EDF2EF;
     border-radius: 12px;
 }
@@ -1694,7 +1693,7 @@ body.landing-body {
     width: 24px;
     height: 24px;
     border-radius: 6px;
-    background: rgba(180, 241, 5, 0.2);
+    background: rgba(29, 99, 220, 0.2);
     color: var(--landing-forest);
     display: flex;
     align-items: center;
@@ -1804,13 +1803,23 @@ body.landing-body {
 
 /* Landing page uses the same restrained palette as the SIPANDU dashboard. */
 body.landing-body {
-    background: #F4F6F5;
+    background: #F8FAFC;
     color: #0B130F;
 }
 
 body.landing-body * {
     animation: none !important;
     transition-duration: 0.18s !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body.landing-body .sp-wave-back {
+        animation: spWaveDrift 12s linear infinite !important;
+    }
+
+    body.landing-body .sp-wave-front {
+        animation: spWaveDrift 8s linear infinite !important;
+    }
 }
 
 .landing-ambient-canvas,
@@ -1822,7 +1831,7 @@ body.landing-body * {
 
 .landing-navbar-wrapper,
 .landing-navbar-wrapper.scrolled {
-    background: #051C12;
+    background: #0F2A4A;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: none;
     backdrop-filter: none;
@@ -1848,7 +1857,7 @@ body.landing-body * {
 }
 
 .landing-nav-link:hover::after {
-    background: #B4F105;
+    background: #1D63DC;
 }
 
 .btn-nav-primary,
@@ -1859,7 +1868,7 @@ body.landing-body * {
 }
 
 .landing-hero-section {
-    background: #072F1F;
+    background: #0F2A4A;
     padding-bottom: 4.5rem;
 }
 
@@ -1872,12 +1881,12 @@ body.landing-body * {
 }
 
 .landing-pulse-beacon {
-    background: #B4F105;
+    background: #1D63DC;
     box-shadow: none;
 }
 
 .landing-hero-title .highlight-lime {
-    color: #B4F105;
+    color: #1D63DC;
 }
 
 .landing-hero-title .highlight-lime::after {
@@ -1886,7 +1895,7 @@ body.landing-body * {
 
 .btn-hero-primary,
 .btn-hero-primary:hover {
-    color: #072F1F;
+    color: #0F2A4A;
     background: #FFFFFF;
     box-shadow: none;
 }
@@ -1908,7 +1917,7 @@ body.landing-body * {
 }
 
 .landing-stats-section {
-    background: #F4F6F5;
+    background: #F8FAFC;
     margin-top: 0;
     padding: 2rem 0;
 }
@@ -1934,7 +1943,7 @@ body.landing-body * {
 
 .landing-section,
 .landing-features-section {
-    background: #F4F6F5;
+    background: #F8FAFC;
 }
 
 .landing-features-section .section-title,
@@ -1953,7 +1962,7 @@ body.landing-body * {
 }
 
 .feature-icon-wrap {
-    color: #072F1F;
+    color: #0F2A4A;
     background: #E8EFEB;
     border-color: #D4E0D9;
 }
@@ -1971,7 +1980,7 @@ body.landing-body * {
 }
 
 .landing-cta-banner {
-    background: #072F1F;
+    background: #0F2A4A;
     border: 0;
     border-radius: 18px;
     box-shadow: none;
@@ -1983,16 +1992,16 @@ body.landing-body * {
 }
 
 .landing-footer {
-    background: #051C12;
+    background: #0F2A4A;
 }
 
 .landing-body :is(a, button, input, select, textarea):focus-visible {
-    outline: 3px solid #072F1F;
+    outline: 3px solid #0F2A4A;
     outline-offset: 3px;
 }
 
 :is(.landing-navbar-wrapper, .landing-hero-section, .landing-cta-banner, .landing-footer) :is(a, button, input, select, textarea):focus-visible {
-    outline-color: #B4F105;
+    outline-color: #1D63DC;
 }
 
 /* Landing page composition and typography */
@@ -2073,7 +2082,7 @@ body.landing-body * {
     border: 1px solid #e7ece9;
     border-radius: 999px;
     background: #fff;
-    box-shadow: 0 8px 24px rgba(7, 47, 31, 0.08);
+    box-shadow: 0 8px 24px rgba(15, 42, 74, 0.08);
 }
 .landing-brand-emblem {
     width: 2.65rem;
@@ -2095,7 +2104,7 @@ body.landing-body * {
     border: 1px solid #e7ece9;
     border-radius: 999px;
     background: #fff;
-    box-shadow: 0 8px 24px rgba(7, 47, 31, 0.08);
+    box-shadow: 0 8px 24px rgba(15, 42, 74, 0.08);
     white-space: nowrap;
 }
 .landing-nav-link { font-size: 0.82rem; font-weight: 600; }

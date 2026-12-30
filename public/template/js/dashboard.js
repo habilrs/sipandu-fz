@@ -5,33 +5,134 @@
 ========================================================================
 */
 
-document.addEventListener('DOMContentLoaded', function () {
-    // -----------------------------------------------------------------
-    // 1. Mobile Sidebar Toggle & Backdrop Overlay
-    // -----------------------------------------------------------------
-    const sidebar = document.querySelector('.sidebar-wrapper');
-    const toggleBtn = document.querySelector('.sidebar-toggle-btn');
-    
-    // Create and append backdrop overlay for mobile sidebar
-    let overlay = document.createElement('div');
-    overlay.className = 'sidebar-overlay';
-    document.body.appendChild(overlay);
+if (!window.sipanduNavbarInteractionsInitialized) {
+    window.sipanduNavbarInteractionsInitialized = true;
 
-    if (toggleBtn && sidebar) {
-        toggleBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            sidebar.classList.toggle('show');
-            overlay.classList.toggle('show', sidebar.classList.contains('show'));
-        });
-
-        // Close sidebar when clicking on backdrop overlay
-        overlay.addEventListener('click', function () {
-            sidebar.classList.remove('show');
-            overlay.classList.remove('show');
-        });
+    let sidebarOverlay = document.querySelector('.sidebar-overlay');
+    if (!sidebarOverlay) {
+        sidebarOverlay = document.createElement('div');
+        sidebarOverlay.className = 'sidebar-overlay';
+        document.body.appendChild(sidebarOverlay);
     }
 
+    const closeMobileSidebar = () => {
+        const sidebar = document.querySelector('.sidebar-wrapper');
+        const toggleButton = document.querySelector('.sidebar-toggle-btn');
 
+        if (sidebar) {
+            sidebar.classList.remove('show');
+        }
+
+        document.body.classList.remove('sidebar-open');
+        sidebarOverlay.classList.remove('show');
+        toggleButton?.setAttribute('aria-expanded', 'false');
+    };
+
+    const desktopViewport = window.matchMedia('(min-width: 992px)');
+    window.addEventListener('resize', () => {
+        if (desktopViewport.matches) {
+            closeMobileSidebar();
+        }
+    });
+
+    const supportsFullscreen = () => (
+        typeof document.documentElement.requestFullscreen === 'function'
+        && typeof document.exitFullscreen === 'function'
+    );
+
+    const updateFullscreenButton = () => {
+        const fullscreenButton = document.querySelector('#btn-fullscreen');
+        if (!fullscreenButton) {
+            return;
+        }
+
+        if (!supportsFullscreen()) {
+            fullscreenButton.hidden = true;
+            fullscreenButton.disabled = true;
+            return;
+        }
+
+        fullscreenButton.hidden = false;
+        fullscreenButton.disabled = false;
+        const isFullscreen = Boolean(document.fullscreenElement);
+        const icon = fullscreenButton.querySelector('i');
+        if (icon) {
+            icon.className = isFullscreen ? 'bi bi-fullscreen-exit' : 'bi bi-arrows-fullscreen';
+        }
+
+        fullscreenButton.setAttribute('aria-pressed', String(isFullscreen));
+        fullscreenButton.setAttribute('aria-label', isFullscreen ? 'Keluar dari layar penuh' : 'Tampilkan layar penuh');
+    };
+
+    updateFullscreenButton();
+
+    document.addEventListener('click', function (event) {
+        if (!(event.target instanceof Element)) {
+            return;
+        }
+
+        const mobileToggleButton = event.target.closest('.sidebar-toggle-btn');
+        if (mobileToggleButton) {
+            const sidebar = document.querySelector('.sidebar-wrapper');
+            if (!sidebar) {
+                return;
+            }
+
+            const isOpen = sidebar.classList.toggle('show');
+            document.body.classList.toggle('sidebar-open', isOpen);
+            sidebarOverlay.classList.toggle('show', isOpen);
+            mobileToggleButton.setAttribute('aria-expanded', String(isOpen));
+            return;
+        }
+
+        if (event.target.closest('.sidebar-overlay')) {
+            closeMobileSidebar();
+            return;
+        }
+
+        const desktopToggleButton = event.target.closest('#desktop-sidebar-toggle');
+        if (desktopToggleButton) {
+            const isMinimized = document.body.classList.toggle('sidebar-minimized');
+            const icon = desktopToggleButton.querySelector('i');
+            if (icon) {
+                icon.className = isMinimized ? 'bi bi-chevron-bar-right' : 'bi bi-chevron-bar-left';
+            }
+
+            desktopToggleButton.setAttribute('aria-expanded', String(!isMinimized));
+            desktopToggleButton.setAttribute('aria-label', isMinimized ? 'Perbesar Sidebar' : 'Kecilkan Sidebar');
+
+            setTimeout(() => {
+                window.dispatchEvent(new Event('resize'));
+            }, 300);
+            return;
+        }
+
+        const fullscreenButton = event.target.closest('#btn-fullscreen');
+        if (!fullscreenButton) {
+            return;
+        }
+
+        if (!supportsFullscreen()) {
+            fullscreenButton.hidden = true;
+            fullscreenButton.disabled = true;
+            return;
+        }
+
+        const fullscreenRequest = document.fullscreenElement
+            ? document.exitFullscreen()
+            : document.documentElement.requestFullscreen();
+
+        fullscreenRequest.catch((error) => {
+            console.error(`Unable to toggle fullscreen mode: ${error.message}`);
+        });
+    });
+
+    document.addEventListener('livewire:navigated', closeMobileSidebar);
+    document.addEventListener('livewire:navigated', updateFullscreenButton);
+    document.addEventListener('fullscreenchange', updateFullscreenButton);
+}
+
+document.addEventListener('livewire:navigated', function () {
     // -----------------------------------------------------------------
     // 2. Revenue Chart (Vertical Bar Chart - Income vs Expenses)
     // -----------------------------------------------------------------
@@ -341,70 +442,4 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // -----------------------------------------------------------------
-    // 6. Desktop Sidebar Minimize Interaction
-    // -----------------------------------------------------------------
-    const desktopToggleBtn = document.querySelector('#desktop-sidebar-toggle');
-    if (desktopToggleBtn) {
-        desktopToggleBtn.addEventListener('click', function () {
-            document.body.classList.toggle('sidebar-minimized');
-            
-            // Toggle icon direction
-            const icon = desktopToggleBtn.querySelector('i');
-            if (icon) {
-                if (document.body.classList.contains('sidebar-minimized')) {
-                    icon.className = 'bi bi-chevron-bar-right';
-                } else {
-                    icon.className = 'bi bi-chevron-bar-left';
-                }
-            }
-            
-            // Trigger a window resize event so that charts (ApexCharts) redraw correctly
-            setTimeout(() => {
-                window.dispatchEvent(new Event('resize'));
-            }, 300);
-        });
-    }
-
-    // -----------------------------------------------------------------
-    // 7. Fullscreen Toggle Interaction
-    // -----------------------------------------------------------------
-    const fullscreenBtn = document.querySelector('#btn-fullscreen');
-    if (fullscreenBtn) {
-        fullscreenBtn.addEventListener('click', function () {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().then(() => {
-                    updateFullscreenIcon(true);
-                }).catch(err => {
-                    console.error(`Error attempting to enable fullscreen mode: ${err.message}`);
-                });
-            } else {
-                document.exitFullscreen().then(() => {
-                    updateFullscreenIcon(false);
-                }).catch(err => {
-                    console.error(`Error attempting to exit fullscreen mode: ${err.message}`);
-                });
-            }
-        });
-
-        function updateFullscreenIcon(isFullscreen) {
-            const icon = fullscreenBtn.querySelector('i');
-            if (icon) {
-                if (isFullscreen) {
-                    icon.className = 'bi bi-fullscreen-exit';
-                } else {
-                    icon.className = 'bi bi-arrows-fullscreen';
-                }
-            }
-        }
-
-        // Listen for browser native fullscreen changes (e.g. Esc key)
-        document.addEventListener('fullscreenchange', () => {
-            if (document.fullscreenElement) {
-                updateFullscreenIcon(true);
-            } else {
-                updateFullscreenIcon(false);
-            }
-        });
-    }
 });

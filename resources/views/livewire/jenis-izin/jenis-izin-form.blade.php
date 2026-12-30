@@ -30,7 +30,7 @@
                                     id="tab-dokumen-syarat"
                                 >
                                     <i class="bi bi-folder-check me-1"></i> 2. Dokumen Syarat Pemohon
-                                    <span class="badge ms-1" style="{{ $activeModalTab === 'syarat' ? 'background: rgba(255,255,255,0.25); color: #fff;' : 'background: rgba(7,47,31,0.1); color: var(--brand-forest-dark);' }}">
+                                    <span class="badge ms-1" style="{{ $activeModalTab === 'syarat' ? 'background: rgba(255,255,255,0.25); color: #fff;' : 'background: rgba(29,99,220,0.1); color: var(--brand-navy);' }}">
                                         {{ count($syaratList) }}
                                     </span>
                                 </button>
@@ -44,7 +44,7 @@
                                     id="tab-input-surat"
                                 >
                                     <i class="bi bi-braces me-1"></i> 3. Input & Query Surat
-                                    <span class="badge ms-1" style="{{ $activeModalTab === 'input' ? 'background: rgba(255,255,255,0.25); color: #fff;' : 'background: rgba(7,47,31,0.1); color: var(--brand-forest-dark);' }}">
+                                    <span class="badge ms-1" style="{{ $activeModalTab === 'input' ? 'background: rgba(255,255,255,0.25); color: #fff;' : 'background: rgba(29,99,220,0.1); color: var(--brand-navy);' }}">
                                         {{ count($fieldDefinitions) }}
                                     </span>
                                 </button>
@@ -134,7 +134,7 @@
 
                                     <!-- Workflow Toggles & Active Switch -->
                                     <div class="col-12 py-2">
-                                        <div class="row g-3 p-3 rounded" style="background-color: rgba(7, 47, 31, 0.04); border: 1px dashed rgba(7, 47, 31, 0.15);">
+                                        <div class="row g-3 p-3 rounded" style="background-color: rgba(29, 99, 220, 0.04); border: 1px dashed rgba(29, 99, 220, 0.15);">
                                             
                                             <!-- Butuh Rekomendasi Teknis -->
                                             <div class="col-md-4">
@@ -213,7 +213,7 @@
                             @if($activeModalTab === 'syarat')
                                 <div>
                                     <!-- Info Box -->
-                                    <div class="p-3 mb-3 rounded d-flex align-items-start gap-3" style="background-color: rgba(7, 47, 31, 0.04); border: 1px solid rgba(7, 47, 31, 0.1);">
+                                    <div class="p-3 mb-3 rounded d-flex align-items-start gap-3" style="background-color: rgba(29, 99, 220, 0.04); border: 1px solid rgba(29, 99, 220, 0.1);">
                                         <i class="bi bi-info-circle-fill text-success fs-5 mt-0.5 flex-shrink-0"></i>
                                         <div style="font-size: 0.85rem; line-height: 1.45;">
                                             <strong class="d-block text-main mb-1">Daftar Dokumen Syarat yang Wajib / Opsional Diunggah Pemohon</strong>
@@ -222,7 +222,7 @@
                                     </div>
 
                                     <!-- Quick Suggestions / Chips -->
-                                    <div class="mb-3 d-flex flex-wrap align-items-center gap-2 p-2 rounded" style="background-color: #F8FAF9; border: 1px solid rgba(11, 19, 15, 0.06);">
+                                    <div class="mb-3 d-flex flex-wrap align-items-center gap-2 p-2 rounded" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
                                         <span class="text-muted small font-weight-600 me-1" style="font-size: 0.775rem;">
                                             <i class="bi bi-lightning-charge-fill text-warning me-1"></i> Tambah Dokumen Cepat:
                                         </span>
@@ -373,7 +373,7 @@
 
                             @if($activeModalTab === 'input')
                                 <section aria-labelledby="custom-input-title">
-                                    <div class="p-3 mb-3 rounded" style="background-color: rgba(7, 47, 31, 0.04); border: 1px solid rgba(7, 47, 31, 0.1);">
+                                    <div class="p-3 mb-3 rounded" style="background-color: rgba(29, 99, 220, 0.04); border: 1px solid rgba(29, 99, 220, 0.1);">
                                         <h6 id="custom-input-title" class="font-weight-700 text-main mb-1">Data tambahan yang diminta dari pemohon</h6>
                                         <p class="text-muted small mb-0">Data profil pemohon seperti nama dan NIK sudah tersedia sebagai query umum. Tambahkan kolom khusus untuk jenis izin ini; query-nya bisa disisipkan saat membuat template surat.</p>
                                     </div>

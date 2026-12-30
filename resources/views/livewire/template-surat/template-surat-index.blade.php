@@ -44,7 +44,7 @@
                         <tr wire:key="template-surat-{{ $template->id }}">
                             <td style="padding: 0.85rem 1rem; white-space: normal;">
                                 <div class="d-flex align-items-center gap-3">
-                                    <div class="table-user-avatar d-flex align-items-center justify-content-center flex-shrink-0" style="background-color: rgba(7, 47, 31, 0.08); color: var(--brand-forest-dark); font-size: 0.95rem; width: 38px; height: 38px; border-radius: var(--radius-md);">
+                                    <div class="table-user-avatar d-flex align-items-center justify-content-center flex-shrink-0" style="background-color: rgba(29, 99, 220, 0.08); color: var(--brand-navy); font-size: 0.95rem; width: 38px; height: 38px; border-radius: var(--radius-md);">
                                         <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
                                     </div>
                                     <div class="table-user-name" style="font-size: 0.875rem; font-weight: 700; color: var(--text-main); white-space: normal;">

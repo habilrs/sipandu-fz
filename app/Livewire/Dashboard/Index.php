@@ -75,6 +75,7 @@ class Index extends Component
             'user' => $user,
             'isOpd' => $isOpd,
             'isPemohon' => $isPemohon,
+            'roleName' => $user?->role?->name ?? 'Pengguna',
             'totalPermohonan' => $totalPermohonan,
             'menungguVerifikasi' => $menungguVerifikasi,
             'dalamSurvey' => $dalamSurvey,

@@ -746,21 +746,12 @@ class PermohonanIndex extends Component
         abort_unless($user, 403);
 
         $permohonan = Permohonan::with(['jenisIzin.opd'])->findOrFail($id);
-
-        if (! $user->isOpd() && ! $user->isAdmin() && ! $user->isSuperAdmin()) {
-            $this->dispatch('swal:alert', [
-                'type' => 'error',
-                'title' => 'Akses Ditolak',
-                'message' => 'Hanya petugas OPD teknis atau administrator yang dapat menginput hasil survei.',
-            ]);
-
-            return;
-        }
+        Gate::authorize('submitSurvey', $permohonan);
 
         SurveyLapangan::updateOrCreate(
             ['permohonan_id' => $permohonan->id],
             [
-                'petugas_user_id' => $user->id,
+                'petugas_id' => $user->id,
                 'tanggal_survey' => $this->tanggal_survey ?: now()->toDateString(),
                 'hasil_survey' => $this->hasil_survey ?: 'Memenuhi Syarat Teknis',
                 'catatan' => $this->catatan_survey,

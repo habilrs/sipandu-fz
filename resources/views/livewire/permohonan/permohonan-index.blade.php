@@ -133,15 +133,15 @@
                             <td class="text-center">
                                 @php
                                     $badgeClass = match($item->status) {
-                                        'Diajukan' => 'bg-info text-dark',
-                                        'Perlu Revisi Dokumen' => 'bg-danger text-white',
-                                        'Survei Lapangan' => 'bg-warning text-dark',
-                                        'Pengecekan Akhir' => 'bg-primary text-white',
-                                        'Approval Kabid' => 'bg-info text-dark',
-                                        'Menunggu Tanda Tangan Kepala Dinas' => 'bg-dark text-white',
-                                        'Izin Terbit', 'Terbit', 'Selesai' => 'bg-success text-white',
-                                        'Dibatalkan' => 'bg-secondary text-white',
-                                        default => 'bg-secondary text-white'
+                                        'Diajukan' => 'status-label--blue',
+                                        'Perlu Revisi Dokumen' => 'status-label--revision',
+                                        'Verifikasi Administrasi' => 'status-label--verification',
+                                        'Survei Lapangan' => 'status-label--teal',
+                                        'Pengecekan Akhir', 'Approval Kabid' => 'status-label--blue',
+                                        'Menunggu Tanda Tangan Kepala Dinas' => 'status-label--navy',
+                                        'Izin Terbit', 'Terbit', 'Selesai' => 'status-label--issued',
+                                        'Dibatalkan' => 'status-label--neutral',
+                                        default => 'status-label--neutral'
                                     };
                                 @endphp
                                 <span class="badge rounded-pill {{ $badgeClass }} px-3 py-2 text-wrap lh-sm">
@@ -266,7 +266,7 @@
                     <div class="p-4">
 
                         <!-- Interactive Workflow Stepper Bar -->
-                        <div class="p-3 rounded mb-4 border" style="background-color: #F8FAF9;">
+                        <div class="p-3 rounded mb-4 border" style="background-color: #F8FAFC;">
                             <div class="d-flex justify-content-between text-center align-items-center position-relative">
                                 @php
                                     $stepOrder = match($selectedPermohonan->status) {
@@ -280,14 +280,33 @@
                                         'Dibatalkan' => 0,
                                         default => 1
                                     };
+                                    $isWorkflowComplete = in_array($selectedPermohonan->status, ['Izin Terbit', 'Terbit', 'Selesai'], true);
+                                    $stepBadgeClass = static function (int $step) use ($stepOrder, $isWorkflowComplete): string {
+                                        if ($stepOrder > $step || ($isWorkflowComplete && $stepOrder === $step)) {
+                                            return 'step-complete';
+                                        }
+
+                                        if ($stepOrder === $step) {
+                                            return 'step-active';
+                                        }
+
+                                        return 'bg-light text-muted border';
+                                    };
+                                    $stepLabelClass = static function (int $step) use ($stepOrder, $isWorkflowComplete): string {
+                                        if ($stepOrder > $step || ($isWorkflowComplete && $stepOrder === $step)) {
+                                            return 'text-teal';
+                                        }
+
+                                        return $stepOrder === $step ? 'text-primary' : 'text-muted';
+                                    };
                                 @endphp
 
                                 <!-- Step 1: Diajukan -->
                                 <div class="flex-grow-1">
-                                    <div class="badge rounded-circle p-2 {{ $stepOrder >= 1 ? 'bg-success text-white' : 'bg-light text-muted border' }}">
+                                    <div class="badge rounded-circle p-2 {{ $stepBadgeClass(1) }}">
                                         <i class="bi bi-file-earmark-text"></i>
                                     </div>
-                                    <div class="small fw-bold mt-1 {{ $stepOrder >= 1 ? 'text-success' : 'text-muted' }}">1. Diajukan</div>
+                                    <div class="small fw-bold mt-1 {{ $stepLabelClass(1) }}">1. Diajukan</div>
                                     <span class="d-none d-sm-block text-muted" style="font-size: 11px;">Pemohon</span>
                                 </div>
 
@@ -295,10 +314,10 @@
 
                                 <!-- Step 2: Survei OPD -->
                                 <div class="flex-grow-1">
-                                    <div class="badge rounded-circle p-2 {{ $stepOrder >= 2 ? 'bg-success text-white' : 'bg-light text-muted border' }}">
+                                    <div class="badge rounded-circle p-2 {{ $stepBadgeClass(2) }}">
                                         <i class="bi bi-geo-alt"></i>
                                     </div>
-                                    <div class="small fw-bold mt-1 {{ $stepOrder >= 2 ? 'text-success' : 'text-muted' }}">2. Survei & Rekomendasi</div>
+                                    <div class="small fw-bold mt-1 {{ $stepLabelClass(2) }}">2. Survei & Rekomendasi</div>
                                     <span class="d-none d-sm-block text-muted" style="font-size: 11px;">OPD Teknis</span>
                                 </div>
 
@@ -306,10 +325,10 @@
 
                                 <!-- Step 3: Pengecekan Akhir -->
                                 <div class="flex-grow-1">
-                                    <div class="badge rounded-circle p-2 {{ $stepOrder >= 3 ? 'bg-success text-white' : 'bg-light text-muted border' }}">
+                                    <div class="badge rounded-circle p-2 {{ $stepBadgeClass(3) }}">
                                         <i class="bi bi-pencil-square"></i>
                                     </div>
-                                    <div class="small fw-bold mt-1 {{ $stepOrder >= 3 ? 'text-success' : 'text-muted' }}">3. Pengecekan Akhir</div>
+                                    <div class="small fw-bold mt-1 {{ $stepLabelClass(3) }}">3. Pengecekan Akhir</div>
                                     <span class="d-none d-sm-block text-muted" style="font-size: 11px;">Admin DPMPTSP</span>
                                 </div>
 
@@ -317,10 +336,10 @@
 
                                 <!-- Step 4: Approval Kabid -->
                                 <div class="flex-grow-1">
-                                    <div class="badge rounded-circle p-2 {{ $stepOrder >= 4 ? 'bg-success text-white' : 'bg-light text-muted border' }}">
+                                    <div class="badge rounded-circle p-2 {{ $stepBadgeClass(4) }}">
                                         <i class="bi bi-person-check"></i>
                                     </div>
-                                    <div class="small fw-bold mt-1 {{ $stepOrder >= 4 ? 'text-success' : 'text-muted' }}">4. Persetujuan Kabid</div>
+                                    <div class="small fw-bold mt-1 {{ $stepLabelClass(4) }}">4. Persetujuan Kabid</div>
                                     <span class="d-none d-sm-block text-muted" style="font-size: 11px;">Kepala Bidang</span>
                                 </div>
 
@@ -328,10 +347,10 @@
 
                                 <!-- Step 5: TTD Kadis -->
                                 <div class="flex-grow-1">
-                                    <div class="badge rounded-circle p-2 {{ $stepOrder >= 5 ? 'bg-success text-white' : 'bg-light text-muted border' }}">
+                                    <div class="badge rounded-circle p-2 {{ $stepBadgeClass(5) }}">
                                         <i class="bi bi-pen"></i>
                                     </div>
-                                    <div class="small fw-bold mt-1 {{ $stepOrder >= 5 ? 'text-success' : 'text-muted' }}">5. TTD Kadis</div>
+                                    <div class="small fw-bold mt-1 {{ $stepLabelClass(5) }}">5. TTD Kadis</div>
                                     <span class="d-none d-sm-block text-muted" style="font-size: 11px;">Kepala Dinas</span>
                                 </div>
 
@@ -339,10 +358,10 @@
 
                                 <!-- Step 6: Izin Terbit -->
                                 <div class="flex-grow-1">
-                                    <div class="badge rounded-circle p-2 {{ $stepOrder >= 6 ? 'bg-success text-white' : 'bg-light text-muted border' }}">
+                                    <div class="badge rounded-circle p-2 {{ $stepBadgeClass(6) }}">
                                         <i class="bi bi-patch-check-fill"></i>
                                     </div>
-                                    <div class="small fw-bold mt-1 {{ $stepOrder >= 6 ? 'text-success' : 'text-muted' }}">6. Terbit Resmi</div>
+                                    <div class="small fw-bold mt-1 {{ $stepLabelClass(6) }}">6. Terbit Resmi</div>
                                     <span class="d-none d-sm-block text-muted" style="font-size: 11px;">Selesai</span>
                                 </div>
                             </div>
@@ -391,7 +410,7 @@
                                                     <div class="text-warning small mt-1">Jenis izin berubah. Unggah seluruh berkas wajib untuk jenis izin yang baru; berkas lama akan dilepas saat disimpan.</div>
                                                 @endif
                                             </div>
-                                            <div class="col-12"><h6 class="small fw-bold text-success mb-0">Identitas Pemohon</h6></div>
+                                            <div class="col-12"><h6 class="small fw-bold text-navy mb-0">Identitas Pemohon</h6></div>
                                             <div class="col-md-6">
                                                 <label class="form-label small fw-bold">Nama Lengkap <span class="text-danger">*</span></label>
                                                 <input type="text" wire:model="pemohon_nama" class="form-control form-control-sm">
@@ -418,7 +437,7 @@
                                                 @error('pemohon_alamat') <span class="text-danger small">{{ $message }}</span> @enderror
                                             </div>
 
-                                            <div class="col-12 mt-2"><h6 class="small fw-bold text-success mb-0">Data Usaha / Objek Izin</h6></div>
+                                            <div class="col-12 mt-2"><h6 class="small fw-bold text-navy mb-0">Data Usaha / Objek Izin</h6></div>
                                             <div class="col-md-6">
                                                 <label class="form-label small fw-bold">Nama Usaha / Objek Izin <span class="text-danger">*</span></label>
                                                 <input type="text" wire:model="pemohon_nama_usaha" class="form-control form-control-sm">
@@ -430,7 +449,7 @@
                                                 @error('pemohon_alamat_usaha') <span class="text-danger small">{{ $message }}</span> @enderror
                                             </div>
 
-                                            <div class="col-12 mt-2"><h6 class="small fw-bold text-success mb-0">Lokasi Izin</h6></div>
+                                            <div class="col-12 mt-2"><h6 class="small fw-bold text-navy mb-0">Lokasi Izin</h6></div>
                                             <div class="col-12">
                                                 <label class="form-label small fw-bold">Detail Alamat Lokasi Objek Izin <span class="text-danger">*</span></label>
                                                 <input type="text" wire:model="pemohon_lokasi_izin" class="form-control form-control-sm">
@@ -478,7 +497,7 @@
                                         <!-- Unggah Ulang / Ganti Berkas Persyaratan -->
                                         <div class="border rounded p-3 bg-light mb-3">
                                             <h6 class="fw-bold small text-dark mb-1 d-flex align-items-center gap-2">
-                                                <i class="bi bi-cloud-arrow-up text-success"></i> Dokumen Berkas Persyaratan (Unggah Perbaikan / Ganti Berkas)
+                                                <i class="bi bi-cloud-arrow-up text-teal"></i> Dokumen Berkas Persyaratan (Unggah Perbaikan / Ganti Berkas)
                                             </h6>
                                             <p class="text-muted small mb-3">
                                                 Pilih file baru (format PDF, JPG, PNG maks 10MB) jika ingin mengganti atau melengkapi berkas. Berkas lama tetap digunakan selama jenis izin tidak berubah.
@@ -498,7 +517,7 @@
                                                             </div>
                                                             @if($existingDoc)
                                                                 <div class="text-muted small mb-2 d-flex align-items-center gap-1" style="font-size: 11px;">
-                                                                    <i class="bi bi-file-earmark-check text-success"></i> File saat ini: 
+                                                                    <i class="bi bi-file-earmark-check text-teal"></i> File saat ini: 
                                                                     <span class="text-truncate d-inline-block text-dark fw-medium" style="max-width: 140px;">
                                                                         {{ $existingDoc->nama_file }}
                                                                     </span>
@@ -565,12 +584,12 @@
                                     </div>
                                 {{-- KONDISI 2: DIAJUKAN (SEBELUM DIKONFIRMASI ADMIN) --}}
                                 @elseif($selectedPermohonan->status === 'Diajukan')
-                                    <div class="card mb-4" style="background-color: #F8FAF9;">
+                                    <div class="card mb-4" style="background-color: #F8FAFC;">
                                         <div class="card-body p-3">
                                             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
                                                 <div>
                                                     <h6 class="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
-                                                    <i class="bi bi-info-circle-fill text-success"></i> Menunggu Verifikasi Administrasi
+                                                    <i class="bi bi-info-circle-fill text-teal"></i> Menunggu Verifikasi Administrasi
                                                     </h6>
                                                     <p class="text-muted small mb-0">
                                                         Permohonan Anda dalam antrean verifikasi berkas oleh Admin DPMPTSP. Anda masih dapat mengoreksi data atau membatalkan permohonan sebelum diverifikasi.
@@ -605,7 +624,7 @@
 
                         {{-- TAHAP 1: VERIFIKASI ADMINISTRASI OLEH ADMIN DPMPTSP --}}
                         @if(($selectedPermohonan->status === 'Diajukan' || $selectedPermohonan->status === 'Perlu Revisi Dokumen') && (auth()->user()?->isSuperAdmin() || auth()->user()?->isAdmin()))
-                            <div class="card mb-4" style="background-color: #F8FAF9;">
+                            <div class="card mb-4" style="background-color: #F8FAFC;">
                                 <div class="card-body p-3">
                                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
                                         <div>
@@ -626,7 +645,7 @@
 
                         {{-- TAHAP 2: INPUT HASIL SURVEI OLEH OPD TERKAIT --}}
                         @if(($selectedPermohonan->status === 'Survei Lapangan' || ($selectedPermohonan->status === 'Pengecekan Akhir' && !$rekomendasi?->file_rekomendasi)) && auth()->user()?->isOpd() && (int) auth()->user()->opd_id === (int) $selectedPermohonan->jenisIzin?->opd_id)
-                            <div class="card mb-4" style="background-color: #F8FAF9;">
+                            <div class="card mb-4" style="background-color: #F8FAFC;">
                                 <div class="card-body p-3">
                                     <h6 class="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
                                         <i class="bi bi-file-earmark-arrow-up text-primary"></i> Unggah Surat Rekomendasi OPD
@@ -658,7 +677,7 @@
 
                         {{-- TAHAP 3-5: PEMERIKSAAN, PERSETUJUAN, DAN EDIT DATA SURAT --}}
                         @if(($selectedPermohonan->status === 'Pengecekan Akhir' && (auth()->user()?->isSuperAdmin() || auth()->user()?->isAdmin()) && $isEditMode) || ($selectedPermohonan->status === 'Approval Kabid' && auth()->user()?->isKabid() && $isEditMode) || ($selectedPermohonan->status === 'Menunggu Tanda Tangan Kepala Dinas' && auth()->user()?->isKadis() && $isEditMode))
-                            <div class="card mb-4" style="background-color: #F8FAF9;">
+                            <div class="card mb-4" style="background-color: #F8FAFC;">
                                 <div class="card-body p-3">
                                     <div class="d-flex justify-content-between align-items-center mb-2">
                                         <h6 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
@@ -677,7 +696,7 @@
                                             <h6 class="small fw-bold text-primary mb-2">Edit Data Izin Pemohon Sebelum Terbit:</h6>
                                             <p class="text-muted small mb-3">Perubahan identitas di bawah ini juga memperbarui profil akun pemohon.</p>
                                             <div class="row g-2">
-                                                <div class="col-12"><h6 class="small fw-bold text-success mb-0">Identitas Pemohon</h6></div>
+                                                <div class="col-12"><h6 class="small fw-bold text-navy mb-0">Identitas Pemohon</h6></div>
                                                 <div class="col-md-6">
                                                     <label class="small fw-bold">Nama Lengkap <span class="text-danger">*</span></label>
                                                     <input type="text" wire:model="edit_nama_pemohon" class="form-control form-control-sm">
@@ -704,7 +723,7 @@
                                                     @error('edit_alamat_pemohon') <span class="text-danger small">{{ $message }}</span> @enderror
                                                 </div>
 
-                                                <div class="col-12 mt-2"><h6 class="small fw-bold text-success mb-0">Data Usaha / Objek Izin</h6></div>
+                                                <div class="col-12 mt-2"><h6 class="small fw-bold text-navy mb-0">Data Usaha / Objek Izin</h6></div>
                                                 <div class="col-md-6">
                                                     <label class="small fw-bold">Nama Usaha / Kegiatan <span class="text-danger">*</span></label>
                                                     <input type="text" wire:model="edit_nama_usaha" class="form-control form-control-sm">
@@ -716,7 +735,7 @@
                                                     @error('edit_alamat_usaha') <span class="text-danger small">{{ $message }}</span> @enderror
                                                 </div>
 
-                                                <div class="col-12 mt-2"><h6 class="small fw-bold text-success mb-0">Lokasi Izin</h6></div>
+                                                <div class="col-12 mt-2"><h6 class="small fw-bold text-navy mb-0">Lokasi Izin</h6></div>
                                                 <div class="col-12">
                                                     <label class="small fw-bold">Lokasi Objek Izin <span class="text-danger">*</span></label>
                                                     <input type="text" wire:model="edit_lokasi_izin" class="form-control form-control-sm">
@@ -738,7 +757,7 @@
                                                     @error('edit_catatan_lokasi') <span class="text-danger small">{{ $message }}</span> @enderror
                                                 </div>
                                                 @if($selectedPermohonan->jenisIzin->field_definitions)
-                                                    <div class="col-12 mt-2"><h6 class="small fw-bold text-success mb-0">Data Tambahan {{ $selectedPermohonan->jenisIzin->nama }}</h6></div>
+                                                    <div class="col-12 mt-2"><h6 class="small fw-bold text-navy mb-0">Data Tambahan {{ $selectedPermohonan->jenisIzin->nama }}</h6></div>
                                                     @foreach($selectedPermohonan->jenisIzin->field_definitions as $field)
                                                         @php
                                                             $fieldId = (string) ($field['id'] ?? '');
@@ -759,7 +778,7 @@
                                                     <textarea wire:model="edit_catatan" rows="2" class="form-control form-control-sm"></textarea>
                                                 </div>
                                                 @if($selectedPermohonan->izinTerbit)
-                                                    <div class="col-12 mt-2"><h6 class="small fw-bold text-success mb-0">Data Surat Keputusan</h6></div>
+                                                    <div class="col-12 mt-2"><h6 class="small fw-bold text-navy mb-0">Data Surat Keputusan</h6></div>
                                                     <div class="col-md-6">
                                                         <label class="small fw-bold">Nomor Surat Keputusan <span class="text-danger">*</span></label>
                                                         <input type="text" wire:model="edit_nomor_izin" class="form-control form-control-sm">
@@ -804,7 +823,7 @@
                         @endif
 
                         @if($selectedPermohonan->status === 'Pengecekan Akhir' && (auth()->user()?->isSuperAdmin() || auth()->user()?->isAdmin()) && !$isEditMode)
-                            <div class="card mb-4" style="background-color: #F8FAF9;">
+                            <div class="card mb-4" style="background-color: #F8FAFC;">
                                 <div class="card-body p-3">
                                     <h6 class="fw-bold text-dark mb-2">Pengecekan Akhir (Admin DPMPTSP)</h6>
                                     <p class="text-muted small mb-3">Pastikan data dan rekomendasi teknis lengkap. Draf SK akan diperiksa Kepala Bidang sebelum diteruskan kepada Kepala Dinas.</p>
@@ -826,7 +845,7 @@
                         @endif
 
                         @if($selectedPermohonan->status === 'Approval Kabid' && auth()->user()?->isKabid() && !$isEditMode)
-                            <div class="card mb-4" style="background-color: #F8FAF9;">
+                            <div class="card mb-4" style="background-color: #F8FAFC;">
                                 <div class="card-body p-3">
                                     <h6 class="fw-bold text-dark mb-1">Pemeriksaan & Persetujuan Draf SK (Kepala Bidang)</h6>
                                     <p class="text-muted small mb-3">Periksa isi dan data pada draf SK. Anda dapat memperbaiki data surat sebelum menyetujui dan meneruskan draf ke Kepala Dinas.</p>
@@ -848,10 +867,10 @@
                         {{-- TAHAP 5: PENANDATANGANAN TTD OLEH KEPALA DINAS (KADIS) --}}
                         @if($selectedPermohonan->status === 'Menunggu Tanda Tangan Kepala Dinas' && !$isEditMode)
                             @if(auth()->user()?->isKadis())
-                                <div class="card mb-4" style="background-color: #F8FAF9;">
+                                <div class="card mb-4" style="background-color: #F8FAFC;">
                                     <div class="card-body p-3">
                                         <h6 class="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
-                                            <i class="bi bi-pen-fill text-success"></i> Penandatanganan Surat Keputusan Izin (Kepala Dinas DPMPTSP)
+                                            <i class="bi bi-pen-fill text-teal"></i> Penandatanganan Surat Keputusan Izin (Kepala Dinas DPMPTSP)
                                         </h6>
                                         <p class="text-muted small mb-3">
                                             Draf Surat Keputusan Izin telah disetujui. Silakan periksa rincian izin dan bubuhkan tanda tangan agar surat izin resmi diterbitkan kepada pemohon.
@@ -891,7 +910,7 @@
                                     </div>
                                 </div>
                             @elseif(auth()->user()?->isSuperAdmin() || auth()->user()?->isAdmin())
-                                <div class="card mb-4" style="background-color: #F8FAF9;">
+                                <div class="card mb-4" style="background-color: #F8FAFC;">
                                     <div class="card-body p-3">
                                             <h6 class="fw-bold text-dark mb-1">Menunggu Penandatanganan Kepala Dinas</h6>
                                             <p class="text-muted small mb-2">Draf Surat Keputusan Izin telah disetujui dan menunggu tanda tangan Kepala Dinas.</p>
@@ -1000,7 +1019,7 @@
                                 <!-- Dokumen Persyaratan -->
                                 <div class="card border">
                                     <div class="card-header bg-white py-2 fw-bold text-dark d-flex justify-content-start align-items-center gap-2">
-                                        <i class="bi bi-paperclip text-success"></i> Dokumen Berkas Persyaratan ({{ $selectedPermohonan->dokumenPermohonan->count() }})
+                                        <i class="bi bi-paperclip text-teal"></i> Dokumen Berkas Persyaratan ({{ $selectedPermohonan->dokumenPermohonan->count() }})
                                     </div>
                                     <div class="card-body p-3">
                                         @if($selectedPermohonan->dokumenPermohonan->isNotEmpty())
@@ -1033,20 +1052,20 @@
                                 <!-- Status Card -->
                                 <div class="card border mb-3">
                                     <div class="card-header bg-white py-2 fw-bold text-dark d-flex justify-content-start align-items-center gap-2">
-                                        <i class="bi bi-arrow-repeat text-success"></i> Status Permohonan
+                                        <i class="bi bi-arrow-repeat text-teal"></i> Status Permohonan
                                     </div>
                                     <div class="card-body p-3">
                                         @php
                                             $modalBadgeClass = match($selectedPermohonan->status) {
-                                                'Diajukan' => 'bg-info text-dark',
-                                                'Perlu Revisi Dokumen' => 'bg-danger text-white',
-                                                'Survei Lapangan' => 'bg-warning text-dark',
-                                                'Pengecekan Akhir' => 'bg-primary text-white',
-                                                'Approval Kabid' => 'bg-info text-dark',
-                                            'Menunggu Tanda Tangan Kepala Dinas' => 'bg-dark text-white',
-                                                'Izin Terbit', 'Terbit', 'Selesai' => 'bg-success text-white',
-                                                'Dibatalkan' => 'bg-secondary text-white',
-                                                default => 'bg-secondary text-white'
+                                                'Diajukan' => 'status-label--blue',
+                                                'Verifikasi Administrasi' => 'status-label--verification',
+                                                'Perlu Revisi Dokumen' => 'status-label--revision',
+                                                'Survei Lapangan' => 'status-label--teal',
+                                                'Pengecekan Akhir', 'Approval Kabid' => 'status-label--blue',
+                                                'Menunggu Tanda Tangan Kepala Dinas' => 'status-label--navy',
+                                                'Izin Terbit', 'Terbit', 'Selesai' => 'status-label--issued',
+                                                'Dibatalkan' => 'status-label--neutral',
+                                                default => 'status-label--neutral'
                                             };
                                         @endphp
                                         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
@@ -1184,7 +1203,7 @@
                         <div>
                             <div class="d-flex align-items-center gap-2">
                                 <h5 class="modal-title fw-bold text-dark mb-0">Surat Keputusan Izin Resmi</h5>
-                                <span class="badge bg-success-subtle text-success border border-success font-monospace small">
+                                <span class="badge status-label--issued font-monospace small">
                                     <i class="bi bi-file-earmark-check me-1"></i>{{ $selectedPermohonan->izinTerbit?->hasSignature() ? 'SK Telah Ditandatangani' : 'Pratinjau Draf SK' }}
                                 </span>
                             </div>
@@ -1268,7 +1287,7 @@
                                     </div>
                                     <div class="col-sm-6">
                                         <span class="text-muted d-block">Status Rekomendasi:</span>
-                                        <span class="badge bg-success-subtle text-success">{{ $rekomendasi->status }}</span>
+                                        <span class="badge status-label--teal">{{ $rekomendasi->status }}</span>
                                     </div>
                                     <div class="col-sm-6">
                                         <span class="text-muted d-block">Tanggal:</span>
@@ -1322,7 +1341,7 @@
             confirmButtonText: '<i class="bi bi-check-circle-fill me-1"></i> Sudah Lengkap',
             denyButtonText: '<i class="bi bi-exclamation-triangle-fill me-1"></i> Perlu Revisi',
             cancelButtonText: 'Batal',
-            confirmButtonColor: '#072F1F',
+            confirmButtonColor: '#1D63DC',
             denyButtonColor: '#dc3545',
             cancelButtonColor: '#6c757d',
             focusConfirm: true,
@@ -1363,7 +1382,7 @@
             showCancelButton: true,
             confirmButtonText: '<i class="bi bi-file-earmark-check me-1"></i> Ya, Terbitkan Draf SK!',
             cancelButtonText: 'Periksa Kembali',
-            confirmButtonColor: '#072F1F',
+            confirmButtonColor: '#1D63DC',
             cancelButtonColor: '#6c757d',
         }).then((result) => {
             if (result.isConfirmed) {
@@ -1380,7 +1399,7 @@
             showCancelButton: true,
             confirmButtonText: '<i class="bi bi-check-circle me-1"></i> Ya, setujui',
             cancelButtonText: 'Periksa Kembali',
-            confirmButtonColor: '#072F1F',
+            confirmButtonColor: '#1D63DC',
             cancelButtonColor: '#6c757d',
         }).then((result) => {
             if (result.isConfirmed) {
@@ -1398,7 +1417,7 @@
             showCancelButton: true,
             confirmButtonText: '<i class="bi bi-pen-fill me-1"></i> Ya, Tandatangani Sekarang',
             cancelButtonText: 'Batal',
-            confirmButtonColor: '#072F1F',
+            confirmButtonColor: '#1D63DC',
             cancelButtonColor: '#6c757d',
         }).then((result) => {
             if (result.isConfirmed) {

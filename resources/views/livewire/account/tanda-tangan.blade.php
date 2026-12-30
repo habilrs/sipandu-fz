@@ -7,10 +7,10 @@
     </div>
 
     {{-- Pesan Peringatan Format PNG Tanpa Background --}}
-    <div class="alert alert-info border-start border-4 border-success shadow-sm mb-4 bg-white" role="alert" style="border-left-color: #072F1F !important;">
+    <div class="alert alert-info border-start border-4 border-info shadow-sm mb-4 bg-white" role="alert" style="border-left-color: #0D9488 !important;">
         <div class="d-flex align-items-start gap-3">
             <div class="text-success fs-3 lh-1 mt-1">
-                <i class="bi bi-info-circle-fill" style="color: #072F1F;"></i>
+                <i class="bi bi-info-circle-fill" style="color: #0D9488;"></i>
             </div>
             <div class="flex-grow-1">
                 <h6 class="fw-bold text-dark mb-1">Ketentuan Format Gambar Tanda Tangan:</h6>
@@ -272,7 +272,7 @@
                         icon: 'warning',
                         title: 'Kanvas Masih Kosong',
                         text: 'Silakan buat tanda tangan terlebih dahulu pada kanvas sebelum menyimpan.',
-                        confirmButtonColor: '#072F1F',
+                        confirmButtonColor: '#1D63DC',
                     });
                     return;
                 }

@@ -1,4 +1,64 @@
-<div>
+<style>
+    .user-management-page .page-header {
+        background: linear-gradient(135deg, #0F2A4A, #163B63);
+        border-color: #0F2A4A;
+    }
+
+    .user-management-page .role-badge {
+        display: inline-flex;
+        align-items: center;
+        max-width: 100%;
+        border: 1px solid transparent;
+        font-size: .75rem;
+        font-weight: 700;
+        line-height: 1.3;
+        padding: .35rem .55rem;
+        border-radius: var(--radius-sm, 6px);
+    }
+
+    .user-management-page .role-badge--navy {
+        background: #0F2A4A;
+        color: #FFFFFF;
+    }
+
+    .user-management-page .role-badge--blue {
+        background: #DBEAFE;
+        border-color: #93C5FD;
+        color: #1E40AF;
+    }
+
+    .user-management-page .role-badge--teal {
+        background: #CCFBF1;
+        border-color: #0D9488;
+        color: #115E59;
+    }
+
+    .user-management-page .role-badge--neutral {
+        background: #F1F5F9;
+        border-color: #CBD5E1;
+        color: #334155;
+    }
+
+    .user-management-page .users-primary-action {
+        background: #1D63DC;
+        border-color: #1D63DC;
+        color: #FFFFFF;
+    }
+
+    .user-management-page .users-primary-action:hover {
+        background: #1A56C4;
+        border-color: #1A56C4;
+        color: #FFFFFF;
+        box-shadow: 0 4px 12px rgba(29, 99, 220, .22);
+    }
+
+    .user-management-page .users-primary-action:focus-visible {
+        outline: 3px solid #93C5FD;
+        outline-offset: 2px;
+    }
+</style>
+
+<div class="user-management-page">
     @if (session()->has('error'))
         <div class="alert alert-danger mb-3">{{ session('error') }}</div>
     @endif
@@ -12,7 +72,7 @@
             <p class="page-subtitle">Kelola akun pengguna sistem, pembagian role, dan penugasan instansi OPD teknis.</p>
         </div>
         <div>
-            <a href="{{ route('users.create') }}" class="btn-custom btn-custom-secondary" id="btn-add-user">
+            <a href="{{ route('users.create') }}" class="btn-custom btn-custom-secondary users-primary-action" id="btn-add-user">
                 <i class="bi bi-person-plus-fill me-2"></i>
                 <span>Tambah Pengguna Baru</span>
             </a>
@@ -97,8 +157,18 @@
 
                             <!-- Role Badge -->
                             <td style="padding: 0.85rem 1rem; white-space: normal;">
-                                <span class="badge text-wrap" style="background-color: var(--brand-forest-medium); color: #FFFFFF; font-size: 0.75rem; padding: 0.35rem 0.55rem; border-radius: var(--radius-sm); line-height: 1.3;">
-                                    {{ $u->role?->name ?? 'Belum Ditentukan' }}
+                                @php
+                                    $roleName = $u->role?->name;
+                                    $roleBadgeClass = match ($roleName) {
+                                        'Super Admin', 'Admin' => 'role-badge--navy',
+                                        'Kepala Dinas', 'Kepala Bidang' => 'role-badge--blue',
+                                        'Petugas', 'OPD' => 'role-badge--teal',
+                                        'Pemohon' => 'role-badge--neutral',
+                                        default => 'role-badge--neutral',
+                                    };
+                                @endphp
+                                <span class="badge text-wrap role-badge {{ $roleBadgeClass }}">
+                                    {{ $roleName ?? 'Belum Ditentukan' }}
                                 </span>
                             </td>
 
@@ -156,7 +226,7 @@
                                 <div class="d-inline-flex flex-nowrap align-items-center justify-content-center gap-2">
                                     <a
                                         href="{{ route('users.edit', ['id' => $u->id]) }}"
-                                        class="btn-custom btn-custom-sm btn-custom-light"
+                                        class="btn-custom btn-custom-sm btn-custom-light users-primary-action"
                                         title="Edit Pengguna"
                                         id="btn-edit-{{ $u->id }}"
                                     >

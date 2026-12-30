@@ -30,9 +30,8 @@ class Login extends Component
 
     public string $captchaSvg = '';
 
-    /**
-     * Validation rules.
-     */
+    public string $loginError = '';
+
     protected function rules(): array
     {
         return [
@@ -42,29 +41,22 @@ class Login extends Component
         ];
     }
 
-    /**
-     * Custom validation messages in Indonesian.
-     */
     protected function messages(): array
     {
         return [
             'email.required' => 'Email wajib diisi.',
             'email.email' => 'Format email tidak valid.',
-            'password.required' => 'Password wajib diisi.',
-            'captcha.required' => 'Kode captcha wajib diisi.',
-            'captcha.size' => 'Kode captcha harus berjumlah 5 huruf kapital.',
+            'password.required' => 'Kata sandi wajib diisi.',
+            'captcha.required' => 'Kode verifikasi belum diisi. Silakan masukkan 5 huruf kapital sesuai gambar.',
+            'captcha.size' => 'Kode verifikasi harus berjumlah tepat 5 huruf kapital.',
         ];
     }
 
-    /**
-     * Mount component and prefill demo email if desired or blank.
-     */
     public function mount(): void
     {
         if (Auth::check()) {
-            $this->redirectRoute('dashboard', navigate: true);
+            $this->redirect($this->getPostLoginUrl(), navigate: true);
         }
-
         $this->refreshCaptcha();
     }
 
@@ -74,21 +66,19 @@ class Login extends Component
         $this->captchaHash = $data['hash'];
         $this->captchaSvg = $data['svg'];
         $this->captcha = '';
+        $this->loginError = '';
         $this->resetValidation('captcha');
     }
 
-    /**
-     * Process authentication.
-     */
     public function authenticate(): void
     {
         $this->validate();
 
         if (! Captcha::verify($this->captcha, $this->captchaHash)) {
             $this->refreshCaptcha();
-
+            $this->loginError = 'Kode verifikasi yang dimasukkan tidak sesuai.';
             throw ValidationException::withMessages([
-                'captcha' => 'Kode captcha tidak sesuai. Silakan masukkan kode huruf kapital yang baru.',
+                'captcha' => 'Kode verifikasi tidak sesuai. Silakan masukkan kode huruf kapital yang baru.',
             ]);
         }
 
@@ -97,6 +87,7 @@ class Login extends Component
         if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
             $seconds = RateLimiter::availableIn($throttleKey);
             $this->refreshCaptcha();
+            $this->loginError = "Terlalu banyak percobaan login. Silakan coba lagi dalam {$seconds} detik.";
             throw ValidationException::withMessages([
                 'email' => "Terlalu banyak percobaan login. Silakan coba lagi dalam {$seconds} detik.",
             ]);
@@ -106,6 +97,7 @@ class Login extends Component
 
         if ($user && ! $user->is_active) {
             $this->refreshCaptcha();
+            $this->loginError = 'Akun Anda telah dinonaktifkan oleh administrator.';
             throw ValidationException::withMessages([
                 'email' => 'Akun Anda telah dinonaktifkan oleh administrator.',
             ]);
@@ -114,21 +106,30 @@ class Login extends Component
         if (! Auth::attempt(['email' => $this->email, 'password' => $this->password, 'is_active' => true], $this->remember)) {
             RateLimiter::hit($throttleKey);
             $this->refreshCaptcha();
-
+            $this->loginError = 'Email atau kata sandi yang Anda masukkan tidak sesuai.';
             throw ValidationException::withMessages([
-                'email' => 'Email atau password yang Anda masukkan tidak sesuai.',
+                'email' => 'Email atau kata sandi yang Anda masukkan tidak sesuai.',
+                'password' => 'Email atau kata sandi yang Anda masukkan tidak sesuai.',
             ]);
         }
 
         RateLimiter::clear($throttleKey);
         session()->regenerate();
-
-        $this->redirectIntended(route('dashboard'), navigate: true);
+        $this->loginError = '';
+        $this->redirect($this->getPostLoginUrl(), navigate: true);
     }
 
-    /**
-     * Render the component view.
-     */
+    private function getPostLoginUrl(): string
+    {
+        $user = Auth::user();
+
+        if ($user?->isPemohon()) {
+            return route('permohonan.index');
+        }
+
+        return route('dashboard');
+    }
+
     public function render()
     {
         return view('livewire.auth.login');

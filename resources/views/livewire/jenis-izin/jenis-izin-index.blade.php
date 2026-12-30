@@ -88,7 +88,7 @@
                                             {{ $izin->nama }}
                                         </div>
                                         <div class="mt-1 d-flex flex-wrap align-items-center gap-1">
-                                            <span class="badge" style="background-color: rgba(7, 47, 31, 0.08); color: var(--brand-forest-dark); font-size: 0.725rem; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm);" title="Sektor Perizinan">
+                                            <span class="badge" style="background-color: rgba(29, 99, 220, 0.08); color: var(--brand-navy); font-size: 0.725rem; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm);" title="Sektor Perizinan">
                                                 <i class="bi bi-tag me-1"></i> {{ $izin->sektor?->nama ?? 'Umum' }}
                                             </span>
                                             @if($izin->syarat_dokumen_count > 0)
@@ -251,7 +251,7 @@
                     
                     <div class="modal-header px-4 py-3 border-bottom" style="border-color: rgba(11, 19, 15, 0.08) !important;">
                         <div>
-                            <span class="badge mb-1" style="background-color: rgba(7, 47, 31, 0.08); color: var(--brand-forest-dark); font-size: 0.725rem; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm);">
+                            <span class="badge mb-1" style="background-color: rgba(29, 99, 220, 0.08); color: var(--brand-navy); font-size: 0.725rem; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm);">
                                 {{ $selectedIzinDetail->sektor?->nama ?? 'Sektor Umum' }}
                             </span>
                             <h5 class="modal-title font-weight-800 text-main mb-0" style="font-size: 1.15rem;">
@@ -264,7 +264,7 @@
                     <div class="modal-body p-4" style="max-height: 70vh; overflow-y: auto;">
                         
                         <!-- Metadata Ringkas -->
-                        <div class="row g-2 mb-4 p-3 rounded" style="background-color: #F8FAF9; border: 1px solid rgba(11, 19, 15, 0.06); font-size: 0.825rem;">
+                        <div class="row g-2 mb-4 p-3 rounded" style="background-color: #F8FAFC; border: 1px solid #E2E8F0; font-size: 0.825rem;">
                             <div class="col-md-6">
                                 <span class="text-muted d-block small">OPD Teknis:</span>
                                 <strong>{{ $selectedIzinDetail->opd ? ($selectedIzinDetail->opd->singkatan ?: $selectedIzinDetail->opd->nama) : 'Mandiri DPMPTSP' }}</strong>

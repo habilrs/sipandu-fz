@@ -104,7 +104,7 @@ class Register extends Component
     public function mount(): void
     {
         if (Auth::check()) {
-            $this->redirectRoute('dashboard', navigate: true);
+            $this->redirectRoute(Auth::user()?->isPemohon() ? 'permohonan.index' : 'dashboard', navigate: true);
         }
 
         $this->refreshCaptcha();
@@ -130,6 +130,7 @@ class Register extends Component
                 'captcha' => 'Kode captcha tidak sesuai. Silakan masukkan kode huruf kapital yang baru.',
             ]);
         }
+
         $throttleKey = 'register:'.request()->ip();
 
         if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
@@ -160,7 +161,7 @@ class Register extends Component
         Auth::login($user);
         request()->session()->regenerate();
 
-        $this->redirectRoute('dashboard', navigate: true);
+        $this->redirectRoute('permohonan.index', navigate: true);
     }
 
     public function render(): View

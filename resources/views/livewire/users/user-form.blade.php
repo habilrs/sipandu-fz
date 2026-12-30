@@ -1,4 +1,29 @@
-<div>
+<style>
+    .user-form-page .page-header {
+        background: linear-gradient(135deg, #0F2A4A, #163B63);
+        border-color: #0F2A4A;
+    }
+
+    .user-form-page .users-primary-action {
+        background: #1D63DC;
+        border-color: #1D63DC;
+        color: #FFFFFF;
+    }
+
+    .user-form-page .users-primary-action:hover {
+        background: #1A56C4;
+        border-color: #1A56C4;
+        color: #FFFFFF;
+        box-shadow: 0 4px 12px rgba(29, 99, 220, .22);
+    }
+
+    .user-form-page .users-primary-action:focus-visible {
+        outline: 3px solid #93C5FD;
+        outline-offset: 2px;
+    }
+</style>
+
+<div class="user-form-page">
     <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>
             <h1 class="page-title">{{ $userIdBeingEdited ? 'Edit Data Pengguna' : 'Tambah Pengguna Baru' }}</h1>
@@ -182,7 +207,7 @@
                             <a href="{{ route('users.index') }}" class="btn-custom btn-custom-light">
                                 Batal
                             </a>
-                            <button type="submit" class="btn-custom btn-custom-primary" wire:loading.attr="disabled" id="btn-save-user">
+                            <button type="submit" class="btn-custom btn-custom-primary users-primary-action" wire:loading.attr="disabled" id="btn-save-user">
                                 <span wire:loading.remove>
                                     <i class="bi bi-save me-2"></i> {{ $userIdBeingEdited ? 'Simpan Perubahan' : 'Tambahkan Pengguna' }}
                                 </span>

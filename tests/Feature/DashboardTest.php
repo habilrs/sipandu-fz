@@ -43,4 +43,20 @@ class DashboardTest extends TestCase
         $response->assertSee('Total Permohonan');
         $response->assertSee('Permohonan Terbaru');
     }
+
+    public function test_authenticated_pemohon_is_redirected_to_permohonan(): void
+    {
+        $role = Role::firstOrCreate(['name' => 'Pemohon']);
+        $user = User::create([
+            'role_id' => $role->id,
+            'name' => 'Pemohon Test',
+            'email' => 'pemohon_test@sipandu.go.id',
+            'password' => bcrypt('password'),
+            'is_active' => true,
+        ]);
+
+        $response = $this->actingAs($user)->get(route('dashboard'));
+
+        $response->assertRedirect(route('permohonan.index'));
+    }
 }

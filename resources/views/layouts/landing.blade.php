@@ -95,13 +95,17 @@
             // Smooth Scroll for Internal Navigation Links
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function (e) {
+                    if (e.defaultPrevented) {
+                        return;
+                    }
+
                     const targetId = this.getAttribute('href');
                     if (targetId && targetId !== '#') {
                         const targetElem = document.querySelector(targetId);
                         if (targetElem) {
                             e.preventDefault();
                             targetElem.scrollIntoView({
-                                behavior: 'smooth',
+                                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
                                 block: 'start'
                             });
                         }

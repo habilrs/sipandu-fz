@@ -28,9 +28,9 @@
                         class="d-flex align-items-center justify-content-center mb-2 font-weight-700 transition-all"
                         style="width: 44px; height: 44px; border-radius: 50%; font-size: 1.1rem;
                         {{ $currentStep === 1 
-                            ? 'background-color: var(--brand-forest-medium); color: #fff; box-shadow: 0 0 0 4px rgba(14, 77, 52, 0.2);' 
+                            ? 'background-color: var(--brand-blue); color: #fff; box-shadow: 0 0 0 4px rgba(29, 99, 220, 0.2);' 
                             : ($currentStep > 1 
-                                ? 'background-color: var(--brand-forest-dark); color: #fff;' 
+                                ? 'background-color: var(--brand-teal); color: #fff;' 
                                 : 'background-color: #E2E8F0; color: #64748B;') }}"
                     >
                         @if($currentStep > 1)
@@ -39,7 +39,7 @@
                             1
                         @endif
                     </div>
-                    <span class="font-weight-600 d-none d-md-block" style="font-size: 0.825rem; color: {{ $currentStep === 1 ? 'var(--brand-forest-dark)' : ($currentStep > 1 ? 'var(--brand-forest-medium)' : '#64748B') }};">
+                    <span class="font-weight-600 d-none d-md-block" style="font-size: 0.825rem; color: {{ $currentStep === 1 ? 'var(--brand-blue)' : ($currentStep > 1 ? 'var(--brand-teal)' : '#64748B') }};">
                         1. Pilih Izin & Data
                     </span>
                 </button>
@@ -56,9 +56,9 @@
                         class="d-flex align-items-center justify-content-center mb-2 font-weight-700 transition-all"
                         style="width: 44px; height: 44px; border-radius: 50%; font-size: 1.1rem;
                         {{ $currentStep === 2 
-                            ? 'background-color: var(--brand-forest-medium); color: #fff; box-shadow: 0 0 0 4px rgba(14, 77, 52, 0.2);' 
+                            ? 'background-color: var(--brand-blue); color: #fff; box-shadow: 0 0 0 4px rgba(29, 99, 220, 0.2);' 
                             : ($currentStep > 2 
-                                ? 'background-color: var(--brand-forest-dark); color: #fff;' 
+                                ? 'background-color: var(--brand-teal); color: #fff;' 
                                 : 'background-color: #E2E8F0; color: #64748B;') }}"
                     >
                         @if($currentStep > 2)
@@ -67,7 +67,7 @@
                             2
                         @endif
                     </div>
-                    <span class="font-weight-600 d-none d-md-block" style="font-size: 0.825rem; color: {{ $currentStep === 2 ? 'var(--brand-forest-dark)' : ($currentStep > 2 ? 'var(--brand-forest-medium)' : '#64748B') }};">
+                    <span class="font-weight-600 d-none d-md-block" style="font-size: 0.825rem; color: {{ $currentStep === 2 ? 'var(--brand-blue)' : ($currentStep > 2 ? 'var(--brand-teal)' : '#64748B') }};">
                         2. Lokasi & Peta
                     </span>
                 </button>
@@ -84,9 +84,9 @@
                         class="d-flex align-items-center justify-content-center mb-2 font-weight-700 transition-all"
                         style="width: 44px; height: 44px; border-radius: 50%; font-size: 1.1rem;
                         {{ $currentStep === 3 
-                            ? 'background-color: var(--brand-forest-medium); color: #fff; box-shadow: 0 0 0 4px rgba(14, 77, 52, 0.2);' 
+                            ? 'background-color: var(--brand-blue); color: #fff; box-shadow: 0 0 0 4px rgba(29, 99, 220, 0.2);' 
                             : ($currentStep > 3 
-                                ? 'background-color: var(--brand-forest-dark); color: #fff;' 
+                                ? 'background-color: var(--brand-teal); color: #fff;' 
                                 : 'background-color: #E2E8F0; color: #64748B;') }}"
                     >
                         @if($currentStep > 3)
@@ -95,7 +95,7 @@
                             3
                         @endif
                     </div>
-                    <span class="font-weight-600 d-none d-md-block" style="font-size: 0.825rem; color: {{ $currentStep === 3 ? 'var(--brand-forest-dark)' : ($currentStep > 3 ? 'var(--brand-forest-medium)' : '#64748B') }};">
+                    <span class="font-weight-600 d-none d-md-block" style="font-size: 0.825rem; color: {{ $currentStep === 3 ? 'var(--brand-blue)' : ($currentStep > 3 ? 'var(--brand-teal)' : '#64748B') }};">
                         3. Upload Dokumen
                     </span>
                 </button>
@@ -112,12 +112,12 @@
                         class="d-flex align-items-center justify-content-center mb-2 font-weight-700 transition-all"
                         style="width: 44px; height: 44px; border-radius: 50%; font-size: 1.1rem;
                         {{ $currentStep === 4 
-                            ? 'background-color: var(--brand-forest-medium); color: #fff; box-shadow: 0 0 0 4px rgba(14, 77, 52, 0.2);' 
+                            ? 'background-color: var(--brand-blue); color: #fff; box-shadow: 0 0 0 4px rgba(29, 99, 220, 0.2);' 
                             : 'background-color: #E2E8F0; color: #64748B;' }}"
                     >
                         4
                     </div>
-                    <span class="font-weight-600 d-none d-md-block" style="font-size: 0.825rem; color: {{ $currentStep === 4 ? 'var(--brand-forest-dark)' : '#64748B' }};">
+                    <span class="font-weight-600 d-none d-md-block" style="font-size: 0.825rem; color: {{ $currentStep === 4 ? 'var(--brand-blue)' : '#64748B' }};">
                         4. Konfirmasi & Kirim
                     </span>
                 </button>
@@ -170,7 +170,7 @@
                     <!-- Highlight Card Informasi Izin Terpilih -->
                     @if($selectedJenisIzin)
                         <div class="col-12">
-                            <div class="p-3 rounded" style="background-color: #F8FAF9; border: 1px solid rgba(7, 47, 31, 0.12);">
+                            <div class="p-3 rounded" style="background-color: #F8FAFC; border: 1px solid rgba(29, 99, 220, 0.12);">
                                 <div class="row g-2 align-items-center">
                                     <div class="col-md-3">
                                         <span class="text-muted small d-block">Sektor Terkait:</span>
@@ -203,7 +203,7 @@
                     <!-- Sub-heading: Data Pemohon -->
                     <div class="col-12 mt-4">
                         <h6 class="font-weight-700 text-main mb-1" style="font-size: 0.95rem;">
-                            <i class="bi bi-person-badge text-success me-2"></i> Identitas Pemohon
+                            <i class="bi bi-person-badge text-teal me-2"></i> Identitas Pemohon
                         </h6>
                         <hr class="mt-1 mb-3 opacity-25">
                     </div>
@@ -213,9 +213,6 @@
                         <label class="form-label-custom" for="input-nama-pemohon">Nama Lengkap Pemohon <span class="text-danger">*</span></label>
                         <input 
                             type="text" 
-                            inputmode="numeric"
-                            pattern="[0-9]*"
-                            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
                             id="input-nama-pemohon" 
                             wire:model="nama_pemohon" 
                             class="form-control-custom @error('nama_pemohon') is-invalid-custom @enderror"
@@ -274,7 +271,7 @@
                     <!-- Sub-heading: Data Objek Usaha / Bangunan -->
                     <div class="col-12 mt-4">
                         <h6 class="font-weight-700 text-main mb-1" style="font-size: 0.95rem;">
-                            <i class="bi bi-briefcase text-success me-2"></i> Data Usaha / Objek Perizinan
+                            <i class="bi bi-briefcase text-teal me-2"></i> Data Usaha / Objek Perizinan
                         </h6>
                         <hr class="mt-1 mb-3 opacity-25">
                     </div>
@@ -308,7 +305,7 @@
                     @if($selectedJenisIzin?->field_definitions)
                         <div class="col-12 mt-3">
                             <h6 class="font-weight-700 text-main mb-1" style="font-size: 0.95rem;">
-                                <i class="bi bi-card-list text-success me-2" aria-hidden="true"></i> Data Tambahan {{ $selectedJenisIzin->nama }}
+                                <i class="bi bi-card-list text-teal me-2" aria-hidden="true"></i> Data Tambahan {{ $selectedJenisIzin->nama }}
                             </h6>
                             <hr class="mt-1 mb-3 opacity-25">
                         </div>
@@ -367,14 +364,14 @@
                             placeholder="Alamat akan terisi otomatis mengikuti titik lokasi yang Anda pilih pada peta..."
                         ></textarea>
                         <div class="text-muted small mt-1" style="font-size: 0.775rem;">
-                            <i class="bi bi-geo-alt-fill text-success me-1"></i> <strong>Otomatis:</strong> Alamat otomatis menyesuaikan setiap kali Anda memilih/mengklik titik pada peta, menggeser pin lokasi, atau menggunakan deteksi GPS. Anda tetap dapat mengedit teks alamat ini jika diperlukan.
+                            <i class="bi bi-geo-alt-fill text-teal me-1"></i> <strong>Otomatis:</strong> Alamat otomatis menyesuaikan setiap kali Anda memilih/mengklik titik pada peta, menggeser pin lokasi, atau menggunakan deteksi GPS. Anda tetap dapat mengedit teks alamat ini jika diperlukan.
                         </div>
                         @error('lokasi_izin') <div class="form-feedback-custom invalid-custom">{{ $message }}</div> @enderror
                     </div>
 
                     <!-- Map Actions Toolbar -->
                     <div class="col-12">
-                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-2 rounded" style="background-color: #F8FAF9; border: 1px solid rgba(11, 19, 15, 0.08);">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-2 rounded" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
                             
                             <div class="d-flex align-items-center gap-2">
                                 <!-- Tombol Lokasi Saya Sekarang (GPS - 100% Gratis) -->
@@ -401,7 +398,7 @@
                             </div>
 
                             <div class="text-muted small" style="font-size: 0.775rem;">
-                                <i class="bi bi-info-circle me-1 text-success"></i> Klik pada peta atau geser pin merah untuk menandai titik lokasi izin.
+                                <i class="bi bi-info-circle me-1 text-teal"></i> Klik pada peta atau geser pin merah untuk menandai titik lokasi izin.
                             </div>
 
                         </div>
@@ -411,7 +408,7 @@
                     <div class="col-12" wire:ignore>
                         <div 
                             id="leaflet-picker-map" 
-                            style="height: 380px; width: 100%; border-radius: var(--radius-lg); border: 2px solid rgba(7, 47, 31, 0.15); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); z-index: 1;"
+                            style="height: 380px; width: 100%; border-radius: var(--radius-lg); border: 2px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); z-index: 1;"
                         ></div>
                     </div>
 
@@ -484,8 +481,8 @@
                 </div>
 
                 <!-- Info Alert -->
-                <div class="p-3 mb-4 rounded d-flex align-items-start gap-3" style="background-color: rgba(7, 47, 31, 0.04); border: 1px solid rgba(7, 47, 31, 0.1);">
-                    <i class="bi bi-info-circle-fill text-success fs-5 mt-0.5 flex-shrink-0"></i>
+                <div class="p-3 mb-4 rounded d-flex align-items-start gap-3" style="background-color: rgba(29, 99, 220, 0.04); border: 1px solid rgba(29, 99, 220, 0.1);">
+                    <i class="bi bi-info-circle-fill text-teal fs-5 mt-0.5 flex-shrink-0"></i>
                     <div style="font-size: 0.85rem; line-height: 1.45;">
                         <strong class="d-block text-main mb-1">Panduan Pengunggahan Berkas:</strong>
                         Unggah dokumen asli yang jelas dan terbaca. Format file yang didukung: <strong>PDF, JPG, JPEG, PNG</strong> dengan ukuran maksimal <strong>10 MB</strong> per dokumen. Dokumen bertanda <span class="badge bg-danger">Wajib</span> harus diunggah agar permohonan dapat diproses.
@@ -497,7 +494,7 @@
                         @foreach($selectedJenisIzin->syaratDokumen as $syarat)
                             <div 
                                 class="p-3 rounded transition-all" 
-                                style="background-color: #FFFFFF; border: 1px solid {{ isset($uploadedFiles[$syarat->id]) ? 'rgba(14, 77, 52, 0.3)' : 'rgba(11, 19, 15, 0.12)' }}; box-shadow: 0 1px 3px rgba(0,0,0,0.03);"
+                                style="background-color: #FFFFFF; border: 1px solid {{ isset($uploadedFiles[$syarat->id]) ? 'rgba(13, 148, 136, 0.3)' : '#E2E8F0' }}; box-shadow: 0 1px 3px rgba(0,0,0,0.03);"
                                 wire:key="syarat-upload-card-{{ $syarat->id }}"
                             >
                                 <div class="row g-3 align-items-center">
@@ -531,8 +528,8 @@
                                     <!-- Upload Control / File Status -->
                                     <div class="col-md-6 text-md-end">
                                         @if(isset($uploadedFiles[$syarat->id]))
-                                            <div class="d-inline-flex flex-wrap align-items-center gap-2 p-2 rounded" style="background-color: rgba(14, 77, 52, 0.06); border: 1px dashed var(--brand-forest-medium);">
-                                                <i class="bi bi-file-earmark-check text-success fs-5"></i>
+                                            <div class="d-inline-flex flex-wrap align-items-center gap-2 p-2 rounded" style="background-color: rgba(13, 148, 136, 0.06); border: 1px dashed var(--brand-teal);">
+                                                <i class="bi bi-file-earmark-check text-teal fs-5"></i>
                                                 <div class="text-start" style="line-height: 1.25;">
                                                     <strong class="d-block text-dark text-truncate" style="max-width: 220px; font-size: 0.8rem;">
                                                         {{ $uploadedFiles[$syarat->id]->getClientOriginalName() }}
@@ -557,7 +554,7 @@
                                                     for="file-upload-{{ $syarat->id }}" 
                                                     class="btn-custom btn-custom-sm btn-custom-light cursor-pointer mb-0"
                                                 >
-                                                    <i class="bi bi-cloud-arrow-up me-1 text-success"></i> Pilih & Unggah Berkas
+                                                    <i class="bi bi-cloud-arrow-up me-1 text-teal"></i> Pilih & Unggah Berkas
                                                 </label>
                                                 <input 
                                                     type="file" 
@@ -572,7 +569,7 @@
 
                                         <!-- Upload progress spinner -->
                                         <div wire:loading wire:target="uploadedFiles.{{ $syarat->id }}" class="mt-1">
-                                            <span class="spinner-border spinner-border-sm text-success me-1" role="status"></span>
+                                            <span class="spinner-border spinner-border-sm text-primary me-1" role="status"></span>
                                             <span class="small text-muted" style="font-size: 0.75rem;">Mengunggah berkas...</span>
                                         </div>
 
@@ -617,12 +614,12 @@
                 <!-- Ringkasan Informasi Permohonan -->
                 <div class="row g-3 mb-4">
                     <div class="col-lg-5">
-                        <section class="p-3 rounded h-100" style="background-color: #F8FAF9; border: 1px solid rgba(11, 19, 15, 0.08);">
+                        <section class="p-3 rounded h-100" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
                             <div class="d-flex align-items-center gap-2 mb-2">
-                                <i class="bi bi-file-earmark-text text-success"></i>
+                                <i class="bi bi-file-earmark-text text-teal"></i>
                                 <h6 class="font-weight-800 text-main mb-0">Informasi Jenis Izin</h6>
                             </div>
-                            <span class="badge mb-2" style="background-color: rgba(7, 47, 31, 0.08); color: var(--brand-forest-dark);">
+                            <span class="badge mb-2" style="background-color: rgba(29, 99, 220, 0.08); color: var(--brand-navy);">
                                 {{ $selectedJenisIzin?->sektor?->nama ?? 'Sektor Umum' }}
                             </span>
                             <h6 class="font-weight-800 text-main mb-3">{{ $selectedJenisIzin?->nama ?? '-' }}</h6>
@@ -636,9 +633,9 @@
                     </div>
 
                     <div class="col-lg-7">
-                        <section class="p-3 rounded h-100" style="background-color: #F8FAF9; border: 1px solid rgba(11, 19, 15, 0.08);">
+                        <section class="p-3 rounded h-100" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
                             <div class="d-flex align-items-center gap-2 mb-3">
-                                <i class="bi bi-person-circle text-success"></i>
+                                <i class="bi bi-person-circle text-teal"></i>
                                 <h6 class="font-weight-800 text-main mb-0">Informasi Pemohon & Usaha</h6>
                             </div>
                             <div class="row g-2 small">
@@ -660,7 +657,7 @@
                     </div>
 
                     <div class="{{ trim((string) $catatan) !== '' ? 'col-lg-7' : 'col-12' }}">
-                        <section class="p-3 rounded h-100" style="background-color: #F8FAF9; border: 1px solid rgba(11, 19, 15, 0.08);">
+                        <section class="p-3 rounded h-100" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
                             <div class="d-flex align-items-center gap-2 mb-2">
                                 <i class="bi bi-geo-alt text-danger"></i>
                                 <h6 class="font-weight-800 text-main mb-0">Lokasi Izin</h6>
@@ -693,7 +690,7 @@
                         <section class="p-3 rounded" style="background-color: #FFFFFF; border: 1px solid rgba(11, 19, 15, 0.08);">
                             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
                                 <div class="d-flex align-items-center gap-2">
-                                    <i class="bi bi-paperclip text-success"></i>
+                                    <i class="bi bi-paperclip text-teal"></i>
                                     <h6 class="font-weight-800 text-main mb-0">Berkas Persyaratan</h6>
                                 </div>
                                 <span class="badge bg-light text-dark border">{{ count($uploadedFiles) }} berkas</span>
@@ -702,9 +699,9 @@
                                 <div class="d-flex flex-column gap-2">
                                     @foreach($uploadedFiles as $syaratId => $file)
                                         @php($syaratDokumen = $selectedJenisIzin?->syaratDokumen->firstWhere('id', $syaratId))
-                                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 rounded" style="background-color: #F8FAF9; border: 1px solid rgba(11, 19, 15, 0.08);">
+                                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 rounded" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
                                             <div class="d-flex align-items-start gap-2 min-w-0">
-                                                <i class="bi {{ strtolower($file->guessExtension() ?? '') === 'pdf' ? 'bi-file-earmark-pdf' : 'bi-file-earmark-image' }} text-success mt-1"></i>
+                                                <i class="bi {{ strtolower($file->guessExtension() ?? '') === 'pdf' ? 'bi-file-earmark-pdf' : 'bi-file-earmark-image' }} text-teal mt-1"></i>
                                                 <div class="min-w-0">
                                                     <div class="fw-semibold text-dark">{{ $syaratDokumen?->nama ?? 'Dokumen persyaratan' }}</div>
                                                     <div class="text-muted small text-break">{{ $file->getClientOriginalName() }}</div>
@@ -727,9 +724,9 @@
                 <!-- ==============================================================
                      KOTAK PERNYATAAN TANGGUNG JAWAB MUTLAK (CENTANG)
                      ============================================================== -->
-                <div class="p-4 rounded mb-4" style="background-color: rgba(7, 47, 31, 0.04); border: 2px solid rgba(7, 47, 31, 0.18);">
+                <div class="p-4 rounded mb-4" style="background-color: rgba(29, 99, 220, 0.04); border: 2px solid rgba(29, 99, 220, 0.18);">
                     <div class="d-flex align-items-start gap-3">
-                        <div class="d-flex align-items-center justify-content-center text-success flex-shrink-0" style="width: 44px; height: 44px; background: #fff; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.06);">
+                        <div class="d-flex align-items-center justify-content-center text-teal flex-shrink-0" style="width: 44px; height: 44px; background: #fff; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.06);">
                             <i class="bi bi-shield-lock-fill fs-3"></i>
                         </div>
                         <div>
@@ -890,7 +887,7 @@
                 icon: 'warning',
                 title: 'Pratinjau Tidak Tersedia',
                 text: 'Pilih ulang berkas pada tahap Unggah Dokumen, lalu buka pratinjau kembali.',
-                confirmButtonColor: '#072F1F',
+                confirmButtonColor: '#1D63DC',
             });
 
             return;
@@ -1026,7 +1023,7 @@
                 icon: 'warning',
                 title: 'GPS Tidak Didukung',
                 text: 'Perangkat atau peramban Anda tidak mendukung deteksi lokasi otomatis.',
-                confirmButtonColor: '#072F1F'
+                confirmButtonColor: '#1D63DC'
             });
             return;
         }
@@ -1067,7 +1064,7 @@
                     icon: 'warning',
                     title: 'Deteksi Lokasi Terkendala',
                     text: errorMsg + ' Anda tetap dapat memilih lokasi secara manual dengan mengklik peta.',
-                    confirmButtonColor: '#072F1F'
+                    confirmButtonColor: '#1D63DC'
                 });
             },
             {
@@ -1087,7 +1084,7 @@
             showCancelButton: true,
             confirmButtonText: '<i class="bi bi-send-check-fill me-1"></i> Ya, Kirim Sekarang!',
             cancelButtonText: 'Periksa Kembali',
-            confirmButtonColor: '#072F1F',
+            confirmButtonColor: '#1D63DC',
             cancelButtonColor: '#6c757d',
             reverseButtons: true,
             focusCancel: true,

@@ -3,13 +3,17 @@
 namespace Tests\Feature;
 
 use App\Livewire\Permohonan\PermohonanIndex;
+use App\Models\DokumenPermohonan;
 use App\Models\JenisIzin;
 use App\Models\Opd;
 use App\Models\Permohonan;
 use App\Models\Role;
 use App\Models\Sektor;
+use App\Models\SyaratDokumen;
 use App\Models\User;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -135,6 +139,204 @@ class RolePermissionTest extends TestCase
         $this->actingAs($this->admin)->get(route('opd.index'))->assertOk();
         $this->actingAs($this->admin)->get(route('jenis-izin.index'))->assertOk();
         $this->actingAs($this->admin)->get(route('permohonan.index'))->assertOk();
+    }
+
+    public function test_petugas_front_office_can_view_application_documents_without_workflow_access(): void
+    {
+        $petugasRole = Role::firstOrCreate(['name' => 'Petugas']);
+        $petugas = User::create([
+            'role_id' => $petugasRole->id,
+            'name' => 'Petugas Front Office Test',
+            'email' => 'petugas.frontoffice.roletest@sipandu.go.id',
+            'password' => Hash::make('password'),
+            'is_active' => true,
+        ]);
+        $sektor = Sektor::firstOrCreate(
+            ['slug' => 'sektor-petugas-role-test'],
+            ['nama' => 'Sektor Petugas Role Test']
+        );
+        $jenisIzin = JenisIzin::create([
+            'sektor_id' => $sektor->id,
+            'nama' => 'Izin Petugas Role Test',
+            'slug' => 'izin-petugas-role-test',
+            'biaya' => 0,
+            'is_active' => true,
+        ]);
+        $permohonan = Permohonan::create([
+            'user_id' => $this->pemohonUser->id,
+            'jenis_izin_id' => $jenisIzin->id,
+            'no_registrasi' => 'REG-PETUGAS-ROLE-001',
+            'slug' => 'reg-petugas-role-001',
+            'nama_usaha' => 'Usaha Petugas Role Test',
+            'alamat_usaha' => 'Jl. Petugas Role Test',
+            'lokasi_izin' => 'Solok Selatan',
+            'status' => 'Diajukan',
+            'tanggal_pengajuan' => now(),
+        ]);
+        $syaratDokumen = SyaratDokumen::create([
+            'jenis_izin_id' => $jenisIzin->id,
+            'nama' => 'KTP Pemohon',
+            'is_required' => true,
+            'urutan' => 1,
+        ]);
+        $filePath = 'dokumen_permohonan/'.$permohonan->id.'/ktp.pdf';
+        Storage::fake('local');
+        Storage::disk('local')->put($filePath, "%PDF-1.4\n% Test document");
+        $dokumen = DokumenPermohonan::create([
+            'permohonan_id' => $permohonan->id,
+            'syarat_dokumen_id' => $syaratDokumen->id,
+            'nama_file' => 'ktp.pdf',
+            'file_path' => $filePath,
+            'status' => 'Menunggu Verifikasi',
+        ]);
+
+        $this->actingAs($petugas)
+            ->get(route('permohonan.index'))
+            ->assertOk();
+
+        Livewire::actingAs($petugas)
+            ->test(PermohonanIndex::class)
+            ->assertSee('REG-PETUGAS-ROLE-001')
+            ->call('showDetail', $permohonan->id)
+            ->assertSet('isDetailModalOpen', true);
+
+        $this->actingAs($petugas)
+            ->get(route('permohonan.dokumen.preview', $dokumen))
+            ->assertOk();
+
+        $this->actingAs($petugas)
+            ->get(route('permohonan.rekomendasi.preview', $permohonan))
+            ->assertForbidden();
+
+        $this->actingAs($petugas)
+            ->get(route('permohonan.create'))
+            ->assertForbidden();
+
+        Livewire::actingAs($petugas)
+            ->test(PermohonanIndex::class)
+            ->call('submitHasilSurvey', $permohonan->id)
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('permohonan', [
+            'id' => $permohonan->id,
+            'status' => 'Diajukan',
+        ]);
+        $this->assertTrue(Gate::forUser($petugas)->denies('reviewAdministration', $permohonan));
+        $this->assertTrue(Gate::forUser($petugas)->denies('uploadRecommendation', $permohonan));
+    }
+
+    public function test_opd_can_save_survey_for_its_assigned_jenis_izin(): void
+    {
+        $sektor = Sektor::firstOrCreate(
+            ['slug' => 'sektor-opd-survey-access-test'],
+            ['nama' => 'Sektor OPD Survey Access Test']
+        );
+        $jenisIzin = JenisIzin::create([
+            'sektor_id' => $sektor->id,
+            'opd_id' => $this->opdDinkes->id,
+            'nama' => 'Izin Survey Dinkes Test',
+            'slug' => 'izin-survey-dinkes-access-test',
+            'biaya' => 0,
+            'is_active' => true,
+        ]);
+        $permohonan = Permohonan::create([
+            'user_id' => $this->pemohonUser->id,
+            'jenis_izin_id' => $jenisIzin->id,
+            'no_registrasi' => 'REG-SURVEY-DINKES-001',
+            'slug' => 'reg-survey-dinkes-001',
+            'nama_usaha' => 'Usaha Survey Dinkes',
+            'alamat_usaha' => 'Jl. Dinkes Survey',
+            'lokasi_izin' => 'Solok Selatan',
+            'status' => 'Survei Lapangan',
+            'tanggal_pengajuan' => now(),
+        ]);
+
+        Livewire::actingAs($this->opdUser)
+            ->test(PermohonanIndex::class)
+            ->call('submitHasilSurvey', $permohonan->id);
+
+        $this->assertDatabaseHas('permohonan', [
+            'id' => $permohonan->id,
+            'status' => 'Pengecekan Akhir',
+        ]);
+        $this->assertDatabaseHas('survey_lapangan', [
+            'permohonan_id' => $permohonan->id,
+            'petugas_id' => $this->opdUser->id,
+            'status' => 'Selesai',
+        ]);
+        $this->assertDatabaseHas('rekomendasi_teknis', [
+            'permohonan_id' => $permohonan->id,
+            'opd_id' => $this->opdDinkes->id,
+            'status' => 'Disetujui',
+        ]);
+    }
+
+    public function test_opd_cannot_save_survey_for_another_or_unassigned_jenis_izin(): void
+    {
+        $sektor = Sektor::firstOrCreate(
+            ['slug' => 'sektor-opd-survey-denial-test'],
+            ['nama' => 'Sektor OPD Survey Denial Test']
+        );
+        $jenisIzinPu = JenisIzin::create([
+            'sektor_id' => $sektor->id,
+            'opd_id' => $this->opdPu->id,
+            'nama' => 'Izin Survey PU Test',
+            'slug' => 'izin-survey-pu-denial-test',
+            'biaya' => 0,
+            'is_active' => true,
+        ]);
+        $jenisIzinTanpaOpd = JenisIzin::create([
+            'sektor_id' => $sektor->id,
+            'nama' => 'Izin Survey Tanpa OPD Test',
+            'slug' => 'izin-survey-tanpa-opd-denial-test',
+            'biaya' => 0,
+            'is_active' => true,
+        ]);
+        $permohonanPu = Permohonan::create([
+            'user_id' => $this->pemohonUser->id,
+            'jenis_izin_id' => $jenisIzinPu->id,
+            'no_registrasi' => 'REG-SURVEY-PU-001',
+            'slug' => 'reg-survey-pu-001',
+            'nama_usaha' => 'Usaha Survey PU',
+            'alamat_usaha' => 'Jl. PU Survey',
+            'lokasi_izin' => 'Solok Selatan',
+            'status' => 'Survei Lapangan',
+            'tanggal_pengajuan' => now(),
+        ]);
+        $permohonanTanpaOpd = Permohonan::create([
+            'user_id' => $this->pemohonUser->id,
+            'jenis_izin_id' => $jenisIzinTanpaOpd->id,
+            'no_registrasi' => 'REG-SURVEY-NO-OPD-001',
+            'slug' => 'reg-survey-no-opd-001',
+            'nama_usaha' => 'Usaha Survey Tanpa OPD',
+            'alamat_usaha' => 'Jl. Tanpa OPD',
+            'lokasi_izin' => 'Solok Selatan',
+            'status' => 'Survei Lapangan',
+            'tanggal_pengajuan' => now(),
+        ]);
+
+        Livewire::actingAs($this->opdUser)
+            ->test(PermohonanIndex::class)
+            ->call('submitHasilSurvey', $permohonanPu->id)
+            ->assertForbidden();
+
+        Livewire::actingAs($this->opdUser)
+            ->test(PermohonanIndex::class)
+            ->call('submitHasilSurvey', $permohonanTanpaOpd->id)
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('permohonan', [
+            'id' => $permohonanPu->id,
+            'status' => 'Survei Lapangan',
+        ]);
+        $this->assertDatabaseHas('permohonan', [
+            'id' => $permohonanTanpaOpd->id,
+            'status' => 'Survei Lapangan',
+        ]);
+        $this->assertDatabaseMissing('survey_lapangan', ['permohonan_id' => $permohonanPu->id]);
+        $this->assertDatabaseMissing('survey_lapangan', ['permohonan_id' => $permohonanTanpaOpd->id]);
+        $this->assertDatabaseMissing('rekomendasi_teknis', ['permohonan_id' => $permohonanPu->id]);
+        $this->assertDatabaseMissing('rekomendasi_teknis', ['permohonan_id' => $permohonanTanpaOpd->id]);
     }
 
     /**
