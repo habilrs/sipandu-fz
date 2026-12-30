@@ -136,9 +136,9 @@
                 });
 
                 Livewire.on('scroll-to-tracker', () => {
-                    const trackingSection = document.getElementById('tracking-section');
-                    if (trackingSection) {
-                        trackingSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    const trackingResult = document.getElementById('tracking-result');
+                    if (trackingResult) {
+                        trackingResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }
                 });
             }

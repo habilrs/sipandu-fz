@@ -80,7 +80,6 @@ class LandingPage extends Component
                 'riwayat' => $permohonan->riwayatPermohonan->map(fn ($r) => [
                     'status' => $r->status,
                     'created_at' => $r->created_at?->translatedFormat('d M Y, H:i') ?? '-',
-                    'catatan' => $r->catatan ?? 'Status diperbarui oleh sistem.',
                 ])->toArray(),
             ];
             $this->trackingError = null;

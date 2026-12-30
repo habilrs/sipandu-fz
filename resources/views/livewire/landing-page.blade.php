@@ -1,3 +1,4 @@
+<div>
 {{-- ===================== STYLE (self-contained) ===================== --}}
 <style>
     .sp-landing { --p:#0F2A4A; --p2:#163B63; --ac:#0D9488; --ac2:#1D63DC; --tx:#1E293B; --mu:#475569; --bg:#F8FAFC; --r:16px;
@@ -948,7 +949,7 @@
                 <div class="sp-fcard sp-spotlight-card"><div class="ic"><i class="bi bi-cash-coin"></i></div><h3>Proses Transparan</h3><p>Pantau tahapan verifikasi dan tindak lanjut permohonan secara real-time.</p></div>
                 <div class="sp-fcard sp-spotlight-card"><div class="ic"><i class="bi bi-geo-alt-fill"></i></div><h3>Integrasi Peta Geospasial</h3><p>Tandai titik koordinat lokasi usaha secara interaktif untuk identifikasi tata ruang.</p></div>
                 <div class="sp-fcard sp-spotlight-card"><div class="ic"><i class="bi bi-buildings"></i></div><h3>Kolaborasi Lintas OPD</h3><p>Rekomendasi teknis antar instansi dilakukan online tanpa bolak-balik kantor dinas.</p></div>
-                <div class="sp-fcard sp-spotlight-card"><div class="ic"><i class="bi bi-bell-fill"></i></div><h3>Pelacakan Realtime</h3><p>Ikuti setiap perkembangan berkas lewat nomor registrasi dan catatan petugas.</p></div>
+                <div class="sp-fcard sp-spotlight-card"><div class="ic"><i class="bi bi-bell-fill"></i></div><h3>Pelacakan Realtime</h3><p>Ikuti status dan waktu perubahan berkas lewat nomor registrasi.</p></div>
                 <div class="sp-fcard sp-spotlight-card"><div class="ic"><i class="bi bi-headset"></i></div><h3>Helpdesk Responsif</h3><p>Konsultasi via WhatsApp dan tatap muka di Kantor DPMPTSP Solok Selatan.</p></div>
             </div>
         </div>
@@ -986,7 +987,7 @@
                             <div class="sp-track-row">
                                 <div class="sp-track-input">
                                     <i class="bi bi-search"></i>
-                                    <input type="text" wire:model="trackingQuery" placeholder="Masukkan Nomor Registrasi (Contoh: REG-202610-0001)..." aria-label="Nomor Registrasi">
+                                    <input type="text" wire:model="trackingQuery" placeholder="Masukkan nomor registrasi pada bukti pengajuan Anda..." aria-label="Nomor Registrasi">
                                 </div>
                                 <button type="submit" class="sp-track-btn" wire:loading.attr="disabled">
                                     <span wire:loading.remove wire:target="trackPermohonan"><i class="bi bi-search me-1"></i>Lacak Sekarang</span>
@@ -1018,7 +1019,7 @@
                                 default => 'warn',
                             };
                         @endphp
-                        <div class="sp-result mt-4">
+                        <div id="tracking-result" class="sp-result mt-4">
                             <div class="sp-result-head">
                                 <div><small>Nomor Registrasi</small><b>{{ $trackedPermohonan['no_registrasi'] }}</b></div>
                                 <div class="d-flex align-items-center gap-2">
@@ -1044,14 +1045,13 @@
                                 <div class="sp-node {{ $c5 ? 'done' : '' }}"><div class="dot"><i class="bi bi-patch-check-fill"></i></div><small>6. Izin Terbit</small></div>
                             </div>
                             <div class="sp-hist">
-                                <h6><i class="bi bi-clock-history"></i> Riwayat Jejak Audit</h6>
+                                <h6><i class="bi bi-clock-history"></i> Riwayat Status Permohonan</h6>
                                 @forelse($trackedPermohonan['riwayat'] as $h)
                                     <div class="sp-hist-item">
                                         <div class="r"><span class="st {{ $historyPill($h['status']) }}">{{ $h['status'] }}</span><span class="dt">{{ $h['created_at'] }} WIB</span></div>
-                                        <p>{{ $h['catatan'] }}</p>
                                     </div>
                                 @empty
-                                    <p class="text-muted small mb-0">Belum ada catatan riwayat tambahan.</p>
+                                    <p class="text-muted small mb-0">Belum ada riwayat status.</p>
                                 @endforelse
                             </div>
                             @if($c5)
@@ -1286,3 +1286,4 @@
         }
     })();
 </script>
+</div>

@@ -317,6 +317,96 @@ class PermohonanWorkflowTest extends TestCase
         ]);
     }
 
+    public function test_only_active_kabid_accounts_are_used_when_routing_draft_sk(): void
+    {
+        $kabidRole = Role::firstOrCreate(['name' => 'Kepala Bidang']);
+        User::create([
+            'role_id' => $kabidRole->id,
+            'name' => 'Kabid Nonaktif',
+            'email' => 'kabid.nonaktif.workflow@sipandu.test',
+            'password' => Hash::make('password'),
+            'is_active' => false,
+        ]);
+
+        $inactiveKabidPermohonan = Permohonan::create([
+            'user_id' => $this->pemohon->id,
+            'jenis_izin_id' => $this->jenisIzinTanpaSurvey->id,
+            'no_registrasi' => 'REG-WF-KABID-INACTIVE',
+            'slug' => 'reg-wf-kabid-inactive',
+            'nama_usaha' => 'Usaha Tanpa Kabid Aktif',
+            'alamat_usaha' => 'Jl. Solok Selatan',
+            'lokasi_izin' => 'Solok Selatan',
+            'status' => 'Pengecekan Akhir',
+            'tanggal_pengajuan' => now(),
+        ]);
+
+        Livewire::actingAs($this->admin)
+            ->test(PermohonanIndex::class)
+            ->call('konfirmasiDrafSk', $inactiveKabidPermohonan->id);
+
+        $this->assertSame('Menunggu TTE Kepala Dinas', $inactiveKabidPermohonan->fresh()->status);
+
+        User::create([
+            'role_id' => $kabidRole->id,
+            'name' => 'Kabid Aktif',
+            'email' => 'kabid.aktif.workflow@sipandu.test',
+            'password' => Hash::make('password'),
+            'is_active' => true,
+        ]);
+
+        $activeKabidPermohonan = Permohonan::create([
+            'user_id' => $this->pemohon->id,
+            'jenis_izin_id' => $this->jenisIzinTanpaSurvey->id,
+            'no_registrasi' => 'REG-WF-KABID-ACTIVE',
+            'slug' => 'reg-wf-kabid-active',
+            'nama_usaha' => 'Usaha Dengan Kabid Aktif',
+            'alamat_usaha' => 'Jl. Solok Selatan',
+            'lokasi_izin' => 'Solok Selatan',
+            'status' => 'Pengecekan Akhir',
+            'tanggal_pengajuan' => now(),
+        ]);
+
+        Livewire::actingAs($this->admin)
+            ->test(PermohonanIndex::class)
+            ->call('konfirmasiDrafSk', $activeKabidPermohonan->id);
+
+        $this->assertSame('Approval Kabid', $activeKabidPermohonan->fresh()->status);
+    }
+
+    public function test_kadis_sees_sign_and_edit_actions_with_alternate_tte_status(): void
+    {
+        $permohonan = Permohonan::create([
+            'user_id' => $this->pemohon->id,
+            'jenis_izin_id' => $this->jenisIzinTanpaSurvey->id,
+            'no_registrasi' => 'REG-WF-TTE-UI',
+            'slug' => 'reg-wf-tte-ui',
+            'nama_usaha' => 'Usaha TTE Kadis',
+            'alamat_usaha' => 'Jl. Solok Selatan',
+            'lokasi_izin' => 'Solok Selatan',
+            'status' => 'Menunggu TTE Kepala Dinas',
+            'tanggal_pengajuan' => now(),
+        ]);
+        IzinTerbit::create([
+            'permohonan_id' => $permohonan->id,
+            'nomor_izin' => '503/DPMPTSP/SK/202612/0010',
+            'tanggal_terbit' => now(),
+            'tanggal_expired' => now()->addYears(5),
+        ]);
+
+        $kadisView = Livewire::actingAs($this->kadis)
+            ->test(PermohonanIndex::class)
+            ->call('showDetail', $permohonan->id)
+            ->assertSee('<option value="Menunggu TTE Kepala Dinas">', false)
+            ->assertSee('badge rounded-pill status-label--navy px-3 py-2 text-wrap lh-sm', false)
+            ->assertSee('text-primary">5. TTD Kadis</div>', false)
+            ->assertSee('Tandatangani Surat Izin (Kepala Dinas)')
+            ->assertSee('Edit Data Surat');
+
+        $kadisView
+            ->call('enableEditMode')
+            ->assertSee('Simpan Perubahan Data');
+    }
+
     public function test_kadis_can_sign_tte_and_publish_izin(): void
     {
         $permohonan = Permohonan::create([

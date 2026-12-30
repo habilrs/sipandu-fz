@@ -3,8 +3,11 @@
 namespace Tests\Feature;
 
 use App\Livewire\LandingPage;
+use App\Models\JenisIzin;
 use App\Models\Permohonan;
+use App\Models\RiwayatPermohonan;
 use App\Models\Role;
+use App\Models\Sektor;
 use App\Models\User;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -60,20 +63,60 @@ class LandingPageTest extends TestCase
         $this->get(route('permohonan.index'))->assertOk();
     }
 
-    public function test_landing_page_tracking_feature_works(): void
+    public function test_landing_page_can_track_a_permit_case_insensitively(): void
     {
-        $permohonan = Permohonan::first();
+        $role = Role::create(['name' => 'Pemohon']);
+        $user = User::create([
+            'role_id' => $role->id,
+            'name' => 'Pemohon Tracking Test',
+            'email' => 'pemohon.tracking@sipandu.test',
+            'password' => bcrypt('password'),
+            'is_active' => true,
+        ]);
+        $sektor = Sektor::create([
+            'nama' => 'Sektor Tracking Test',
+            'slug' => 'sektor-tracking-test',
+        ]);
+        $jenisIzin = JenisIzin::create([
+            'sektor_id' => $sektor->id,
+            'nama' => 'Izin Tracking Test',
+            'slug' => 'izin-tracking-test',
+        ]);
+        $registrationNumber = 'REG-202612-0001';
 
-        if ($permohonan) {
-            Livewire::test(LandingPage::class)
-                ->set('trackingQuery', $permohonan->no_registrasi)
-                ->call('trackPermohonan')
-                ->assertSet('trackingSearched', true)
-                ->assertSet('trackingError', null)
-                ->assertSee($permohonan->nama_usaha);
-        } else {
-            $this->assertTrue(true);
-        }
+        $permohonan = Permohonan::create([
+            'user_id' => $user->id,
+            'jenis_izin_id' => $jenisIzin->id,
+            'no_registrasi' => $registrationNumber,
+            'slug' => 'reg-202612-0001',
+            'nama_usaha' => 'Usaha Tracking Test',
+            'alamat_usaha' => 'Alamat Tracking Test',
+            'lokasi_izin' => 'Lokasi Tracking Test',
+            'status' => 'Diajukan',
+            'tanggal_pengajuan' => now(),
+        ]);
+        RiwayatPermohonan::create([
+            'permohonan_id' => $permohonan->id,
+            'user_id' => $user->id,
+            'status' => 'Diajukan',
+            'catatan' => 'Catatan internal pemeriksa yang bersifat rahasia.',
+            'created_at' => now(),
+        ]);
+
+        $tracking = Livewire::test(LandingPage::class)
+            ->set('trackingQuery', strtolower($registrationNumber))
+            ->call('trackPermohonan')
+            ->assertSet('trackingSearched', true)
+            ->assertSet('trackingError', null)
+            ->assertSee('Usaha Tracking Test')
+            ->assertSee('id="tracking-result"', false)
+            ->assertDispatched('scroll-to-tracker')
+            ->assertDontSee('Catatan internal pemeriksa yang bersifat rahasia.');
+
+        $history = $tracking->get('trackedPermohonan')['riwayat'][0];
+        $this->assertSame(['status', 'created_at'], array_keys($history));
+        $this->assertSame('Diajukan', $history['status']);
+        $this->assertNotEmpty($history['created_at']);
     }
 
     public function test_landing_page_shows_error_for_invalid_tracking_number(): void

@@ -1,6 +1,7 @@
 <div>
     @php
         $rekomendasi = $selectedPermohonan?->rekomendasiTeknis?->last();
+        $kadisSigningStatuses = ['Menunggu Tanda Tangan Kepala Dinas', 'Menunggu TTE Kepala Dinas'];
     @endphp
 
     @if(!$isDetailPage)
@@ -59,6 +60,7 @@
                     <option value="Pengecekan Akhir">Pengecekan Akhir</option>
                     <option value="Approval Kabid">Persetujuan Kepala Bidang</option>
                     <option value="Menunggu Tanda Tangan Kepala Dinas">Menunggu Tanda Tangan Kadis</option>
+                    <option value="Menunggu TTE Kepala Dinas">Menunggu TTE Kepala Dinas</option>
                     <option value="Izin Terbit">Izin Terbit</option>
                     <option value="Dibatalkan">Dibatalkan</option>
                 </select>
@@ -138,7 +140,7 @@
                                         'Verifikasi Administrasi' => 'status-label--verification',
                                         'Survei Lapangan' => 'status-label--teal',
                                         'Pengecekan Akhir', 'Approval Kabid' => 'status-label--blue',
-                                        'Menunggu Tanda Tangan Kepala Dinas' => 'status-label--navy',
+                                        'Menunggu Tanda Tangan Kepala Dinas', 'Menunggu TTE Kepala Dinas' => 'status-label--navy',
                                         'Izin Terbit', 'Terbit', 'Selesai' => 'status-label--issued',
                                         'Dibatalkan' => 'status-label--neutral',
                                         default => 'status-label--neutral'
@@ -275,7 +277,7 @@
                                         'Survei Lapangan' => 2,
                                         'Pengecekan Akhir' => 3,
                                         'Approval Kabid' => 4,
-                                        'Menunggu Tanda Tangan Kepala Dinas' => 5,
+                                        'Menunggu Tanda Tangan Kepala Dinas', 'Menunggu TTE Kepala Dinas' => 5,
                                         'Izin Terbit', 'Terbit', 'Selesai' => 6,
                                         'Dibatalkan' => 0,
                                         default => 1
@@ -644,7 +646,7 @@
                         @endif
 
                         {{-- TAHAP 2: INPUT HASIL SURVEI OLEH OPD TERKAIT --}}
-                        @if(($selectedPermohonan->status === 'Survei Lapangan' || ($selectedPermohonan->status === 'Pengecekan Akhir' && !$rekomendasi?->file_rekomendasi)) && auth()->user()?->isOpd() && (int) auth()->user()->opd_id === (int) $selectedPermohonan->jenisIzin?->opd_id)
+                        @if(($selectedPermohonan->status === 'Survei Lapangan' || ($selectedPermohonan->status === 'Pengecekan Akhir' && !$rekomendasi?->file_rekomendasi)) && auth()->user()?->isOpd() && auth()->user()->opd_id !== null && $selectedPermohonan->jenisIzin?->opd_id !== null && (int) auth()->user()->opd_id === (int) $selectedPermohonan->jenisIzin->opd_id)
                             <div class="card mb-4" style="background-color: #F8FAFC;">
                                 <div class="card-body p-3">
                                     <h6 class="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
@@ -676,13 +678,13 @@
                         @endif
 
                         {{-- TAHAP 3-5: PEMERIKSAAN, PERSETUJUAN, DAN EDIT DATA SURAT --}}
-                        @if(($selectedPermohonan->status === 'Pengecekan Akhir' && (auth()->user()?->isSuperAdmin() || auth()->user()?->isAdmin()) && $isEditMode) || ($selectedPermohonan->status === 'Approval Kabid' && auth()->user()?->isKabid() && $isEditMode) || ($selectedPermohonan->status === 'Menunggu Tanda Tangan Kepala Dinas' && auth()->user()?->isKadis() && $isEditMode))
+                        @if(($selectedPermohonan->status === 'Pengecekan Akhir' && (auth()->user()?->isSuperAdmin() || auth()->user()?->isAdmin()) && $isEditMode) || ($selectedPermohonan->status === 'Approval Kabid' && auth()->user()?->isKabid() && $isEditMode) || (in_array($selectedPermohonan->status, $kadisSigningStatuses, true) && auth()->user()?->isKadis() && $isEditMode))
                             <div class="card mb-4" style="background-color: #F8FAFC;">
                                 <div class="card-body p-3">
                                     <div class="d-flex justify-content-between align-items-center mb-2">
                                         <h6 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
                                             <i class="bi bi-pencil-square text-primary"></i>
-                                            {{ $selectedPermohonan->status === 'Approval Kabid' ? 'Edit Data Surat (Kepala Bidang)' : ($selectedPermohonan->status === 'Menunggu Tanda Tangan Kepala Dinas' ? 'Edit Data Surat (Kepala Dinas)' : 'Pengecekan Akhir & Edit Data (Admin DPMPTSP)') }}
+                                            {{ $selectedPermohonan->status === 'Approval Kabid' ? 'Edit Data Surat (Kepala Bidang)' : (in_array($selectedPermohonan->status, $kadisSigningStatuses, true) ? 'Edit Data Surat (Kepala Dinas)' : 'Pengecekan Akhir & Edit Data (Admin DPMPTSP)') }}
                                         </h6>
                                         @if(!$isEditMode)
                                             <button type="button" wire:click="enableEditMode" class="btn-custom btn-custom-primary">
@@ -865,7 +867,7 @@
                         @endif
 
                         {{-- TAHAP 5: PENANDATANGANAN TTD OLEH KEPALA DINAS (KADIS) --}}
-                        @if($selectedPermohonan->status === 'Menunggu Tanda Tangan Kepala Dinas' && !$isEditMode)
+                        @if(in_array($selectedPermohonan->status, $kadisSigningStatuses, true) && !$isEditMode)
                             @if(auth()->user()?->isKadis())
                                 <div class="card mb-4" style="background-color: #F8FAFC;">
                                     <div class="card-body p-3">
@@ -1062,7 +1064,7 @@
                                                 'Perlu Revisi Dokumen' => 'status-label--revision',
                                                 'Survei Lapangan' => 'status-label--teal',
                                                 'Pengecekan Akhir', 'Approval Kabid' => 'status-label--blue',
-                                                'Menunggu Tanda Tangan Kepala Dinas' => 'status-label--navy',
+                                                'Menunggu Tanda Tangan Kepala Dinas', 'Menunggu TTE Kepala Dinas' => 'status-label--navy',
                                                 'Izin Terbit', 'Terbit', 'Selesai' => 'status-label--issued',
                                                 'Dibatalkan' => 'status-label--neutral',
                                                 default => 'status-label--neutral'

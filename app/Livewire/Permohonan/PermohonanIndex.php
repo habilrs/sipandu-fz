@@ -675,7 +675,9 @@ class PermohonanIndex extends Component
         $nomorSk = '503/DPMPTSP/SK/'.date('Ym').'/'.str_pad((string) $permohonan->id, 4, '0', STR_PAD_LEFT);
         $tanggalTerbit = now();
         $tanggalExpired = $permohonan->jenisIzin?->calculateTanggalExpired($tanggalTerbit);
-        $hasKabid = User::whereHas('role', fn ($q) => $q->where('name', 'Kepala Bidang'))->exists();
+        $hasKabid = User::where('is_active', true)
+            ->whereHas('role', fn ($q) => $q->where('name', 'Kepala Bidang'))
+            ->exists();
         $nextStatus = $hasKabid ? 'Approval Kabid' : 'Menunggu TTE Kepala Dinas';
 
         DB::transaction(function () use ($permohonan, $nomorSk, $tanggalTerbit, $tanggalExpired, $user, $nextStatus, $hasKabid) {
